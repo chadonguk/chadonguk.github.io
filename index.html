@@ -450,6 +450,8 @@
       border-radius: var(--radius);
       padding: 16px 15px;
       box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
     }
 
     .problem-icon {
@@ -475,6 +477,7 @@
       font-size: 13px;
       color: var(--text-sub);
       line-height: 1.5;
+      flex: 1;
     }
 
     /* Equipment */
@@ -890,6 +893,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      align-self: flex-start;
       margin-top: 10px;
       background: var(--accent-soft);
       border: 1px solid rgba(217, 119, 6, 0.38);
@@ -934,6 +938,19 @@
     .mini-sms:active {
       background: var(--accent-soft);
       border-color: var(--accent);
+    }
+
+    /* 좁은 화면에서는 분야 항목 버튼이 다음 줄로 내려가게 합니다. */
+    @media (max-width: 560px) {
+      .service-group li {
+        flex-wrap: wrap;
+        row-gap: 3px;
+      }
+
+      .mini-sms {
+        margin-left: 18px;
+        font-size: 11px;
+      }
     }
 
     /* Footer */
