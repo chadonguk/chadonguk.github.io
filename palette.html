@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>색상 비교 · 미니&amp;02굴삭기</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --surface-alt: #eeece4;
+    --text: #18181b;
+    --text-sub: #52525b;
+    --border: #e4e1d8;
+    --hero-bg: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
+    padding: 18px 14px 48px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.4px; }
+  .lead { margin-top: 6px; font-size: 13.5px; color: var(--text-sub); font-weight: 600; }
+
+  .opt {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .opt-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 13px 15px;
+    border-bottom: 1px solid var(--border);
+  }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 9px; flex: 0 0 auto;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+  }
+  .opt-name { font-size: 15px; font-weight: 800; }
+  .opt-note { font-size: 12px; font-weight: 600; color: var(--text-sub); }
+  .opt-now { margin-left: auto; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--surface-alt); color: var(--text-sub); white-space: nowrap; }
+
+  .opt-body { padding: 14px 15px 16px; }
+
+  .mini-hero {
+    background: linear-gradient(160deg, var(--hero-bg), #1e293b);
+    border-radius: 12px;
+    padding: 16px;
+    color: #f8fafc;
+  }
+  .mini-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 9px; border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    border: 1px solid var(--accent-line);
+  }
+  .mini-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-bright); display: block; }
+  .mini-title { margin-top: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.4px; }
+  .mini-sub { margin-top: 4px; font-size: 12px; color: #cbd5e1; font-weight: 600; }
+
+  .mini-btns { display: grid; gap: 8px; margin-top: 12px; }
+  .b-primary {
+    display: block; text-align: center;
+    background: var(--accent); color: #fff;
+    font-size: 13px; font-weight: 800;
+    padding: 10px; border-radius: 9px; text-decoration: none;
+  }
+  .b-outline {
+    text-align: center;
+    border: 1px solid var(--accent); color: var(--accent-dark);
+    font-size: 13px; font-weight: 800;
+    padding: 9px; border-radius: 9px; text-decoration: none;
+    background: #fff;
+  }
+
+  .mini-row {
+    margin-top: 12px;
+    background: var(--surface-alt);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 700;
+  }
+  .tag-sms {
+    margin-left: auto;
+    font-size: 11.5px; font-weight: 800;
+    padding: 4px 8px; border-radius: 7px;
+    background: var(--surface); color: var(--accent-dark);
+    border: 1px solid var(--accent-line);
+    white-space: nowrap;
+  }
+  .tag-chip {
+    font-size: 11.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-dark);
+    border: 1px solid var(--accent-line);
+  }
+
+  .pick {
+    display: block; text-align: center;
+    margin-top: 12px;
+    font-size: 13px; font-weight: 800;
+    padding: 10px; border-radius: 10px;
+    background: var(--accent); color: #fff; text-decoration: none;
+  }
+
+  .foot { margin-top: 22px; font-size: 12.5px; color: var(--text-sub); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>포인트 색 비교</h1>
+  <p class="lead">같은 화면을 색만 바꿔 봤어요. 눈이 편한 쪽을 골라 주세요.</p>
+
+  <section class="opt" style="--accent:#d97706; --accent-bright:#f59e0b; --accent-dark:#b45309; --accent-soft:rgba(217,119,6,0.16); --accent-line:rgba(245,158,11,0.45);">
+    <div class="opt-head">
+      <span class="swatch" style="background:#d97706"></span>
+      <div>
+        <div class="opt-name">앰버 (지금 색)</div>
+        <div class="opt-note">눈에 잘 띄지만, 노란 빛이 강해 오래 보면 조금 부담</div>
+      </div>
+      <span class="opt-now">현재</span>
+    </div>
+    <div class="opt-body">
+      <div class="mini-hero">
+        <span class="mini-badge"><i></i>경남 산청 · 종합 시공</span>
+        <div class="mini-title">미니&amp;02굴삭기</div>
+        <div class="mini-sub">35년 이상 경력 · 장비 직영</div>
+        <div class="mini-btns">
+          <span class="b-primary">전화 상담</span>
+        </div>
+      </div>
+      <div class="mini-row"><span>급배수 설비 · 보일러 설비</span><span class="tag-sms">💬 이거 해 주세요</span></div>
+      <div class="mini-row"><span class="tag-chip">🌊 수로관·배수로</span></div>
+    </div>
+  </section>
+
+  <section class="opt" style="--accent:#0f766e; --accent-bright:#5eead4; --accent-dark:#0f766e; --accent-soft:rgba(15,118,110,0.13); --accent-line:rgba(45,212,191,0.45);">
+    <div class="opt-head">
+      <span class="swatch" style="background:#0f766e"></span>
+      <div>
+        <div class="opt-name">딥 틸 (추천)</div>
+        <div class="opt-note">차분하고 단단한 느낌, 눈이 가장 편한 편</div>
+      </div>
+    </div>
+    <div class="opt-body">
+      <div class="mini-hero">
+        <span class="mini-badge"><i></i>경남 산청 · 종합 시공</span>
+        <div class="mini-title">미니&amp;02굴삭기</div>
+        <div class="mini-sub">35년 이상 경력 · 장비 직영</div>
+        <div class="mini-btns">
+          <span class="b-primary">전화 상담</span>
+        </div>
+      </div>
+      <div class="mini-row"><span>급배수 설비 · 보일러 설비</span><span class="tag-sms">💬 이거 해 주세요</span></div>
+      <div class="mini-row"><span class="tag-chip">🌊 수로관·배수로</span></div>
+    </div>
+  </section>
+
+  <section class="opt" style="--accent:#4d7c0f; --accent-bright:#a3e635; --accent-dark:#3f6212; --accent-soft:rgba(77,124,15,0.13); --accent-line:rgba(163,230,53,0.4);">
+    <div class="opt-head">
+      <span class="swatch" style="background:#4d7c0f"></span>
+      <div>
+        <div class="opt-name">올리브</div>
+        <div class="opt-note">자연스럽고 편안하지만, 살짝 무거워 보일 수 있어요</div>
+      </div>
+    </div>
+    <div class="opt-body">
+      <div class="mini-hero">
+        <span class="mini-badge"><i></i>경남 산청 · 종합 시공</span>
+        <div class="mini-title">미니&amp;02굴삭기</div>
+        <div class="mini-sub">35년 이상 경력 · 장비 직영</div>
+        <div class="mini-btns">
+          <span class="b-primary">전화 상담</span>
+        </div>
+      </div>
+      <div class="mini-row"><span>급배수 설비 · 보일러 설비</span><span class="tag-sms">💬 이거 해 주세요</span></div>
+      <div class="mini-row"><span class="tag-chip">🌊 수로관·배수로</span></div>
+    </div>
+  </section>
+
+  <section class="opt" style="--accent:#475569; --accent-bright:#cbd5e1; --accent-dark:#334155; --accent-soft:rgba(71,85,105,0.12); --accent-line:rgba(148,163,184,0.55);">
+    <div class="opt-head">
+      <span class="swatch" style="background:#475569"></span>
+      <div>
+        <div class="opt-name">슬레이트</div>
+        <div class="opt-note">가장 차분하지만 버튼이 눈에 덜 띌 수 있어요</div>
+      </div>
+    </div>
+    <div class="opt-body">
+      <div class="mini-hero">
+        <span class="mini-badge"><i></i>경남 산청 · 종합 시공</span>
+        <div class="mini-title">미니&amp;02굴삭기</div>
+        <div class="mini-sub">35년 이상 경력 · 장비 직영</div>
+        <div class="mini-btns">
+          <span class="b-primary">전화 상담</span>
+        </div>
+      </div>
+      <div class="mini-row"><span>급배수 설비 · 보일러 설비</span><span class="tag-sms">💬 이거 해 주세요</span></div>
+      <div class="mini-row"><span class="tag-chip">🌊 수로관·배수로</span></div>
+    </div>
+  </section>
+
+  <p class="foot">마음에 드는 걸 말해 주면 사이트 전체를 그 색으로 바꿔 줄게.</p>
+</div>
+</body>
+</html>
