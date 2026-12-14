@@ -880,6 +880,62 @@
       line-height: 1.5;
     }
 
+    .char-count {
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Per-item quick SMS buttons */
+    .card-sms {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 119, 6, 0.38);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 8px;
+      line-height: 1.25;
+    }
+
+    .card-sms:active {
+      transform: scale(0.97);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .card-sms {
+        color: var(--accent-bright);
+        border-color: rgba(245, 158, 11, 0.45);
+      }
+    }
+
+    .mini-sms {
+      margin-left: auto;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .mini-sms:active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
     /* Footer */
     .foot {
       margin-top: 40px;
@@ -1034,7 +1090,7 @@
 
       <div class="hero-cta">
         <a class="btn-primary" href="tel:010-3002-4872">📞 바로 전화 상담 (010-3002-4872)</a>
-        <a class="btn-secondary" id="heroSmsBtn" href="sms:010-3002-4872?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%AF%B8%EB%8B%88%2602%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EC%95%88%EB%82%B4%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%ED%95%98%EC%8B%A4%20%EB%95%8C%20%EC%97%B0%EB%9D%BD%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자로 문의하기</a>
+        <a class="btn-secondary" id="heroSmsBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 문자로 문의하기</a>
       </div>
     </div>
   </header>
@@ -1089,31 +1145,37 @@
           <div class="problem-icon">🏡</div>
           <h3>마당 정리·터파기</h3>
           <p>좁은 골목길이나 집 앞 마당도 미니 굴착기로 주변 피해 없이 깔끔하게 작업합니다.</p>
+          <a class="card-sms" data-sms-work="마당 정리·터파기" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
           <div class="problem-icon">🌊</div>
           <h3>수로관·배수로 공사</h3>
           <p>집 주변 물길 정리, 우수관·수로관 매설과 마감까지 튼튼하게 시공합니다.</p>
+          <a class="card-sms" data-sms-work="수로관·배수로" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
           <div class="problem-icon">💧</div>
           <h3>어디서 물이 새는지 모를 때</h3>
           <p>누수 탐지 장비로 원인을 정확히 찾아 불필요한 철거 없이 수리합니다.</p>
+          <a class="card-sms" data-sms-work="누수 탐지" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
           <div class="problem-icon">🚿</div>
           <h3>하수구·배관 막힘</h3>
           <p>대형 고압세척기와 배관내시경으로 꽉 막힌 배관 속을 속 시원히 뚫어 드립니다.</p>
+          <a class="card-sms" data-sms-work="하수구 막힘" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
           <div class="problem-icon">🔥</div>
           <h3>보일러·수도 배관 수리</h3>
           <p>보일러 설비부터 노후 수도관·급배수 배관 교체까지 꼼꼼하게 손봅니다.</p>
+          <a class="card-sms" data-sms-work="보일러·수도 수리" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
           <div class="problem-icon">⚡</div>
           <h3>전기·타일 공사가 필요할 때</h3>
           <p>전기 설비와 타일 공사(협력 시공)까지 함께 맡겨 깔끔하게 마무리하세요.</p>
+          <a class="card-sms" data-sms-work="전기·타일" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
       </div>
     </section>
@@ -1127,25 +1189,25 @@
       <div class="builder-card">
         <div class="chip-grid" id="workChips">
           <button type="button" class="work-chip" data-work="마당 정리·터파기">🏡 마당 정리·터파기</button>
-          <button type="button" class="work-chip" data-work="수로관·배수로 공사">🌊 수로관·배수로</button>
-          <button type="button" class="work-chip" data-work="누수 탐지·수리">💧 누수 탐지</button>
-          <button type="button" class="work-chip" data-work="하수구·배관 막힘(고압세척/내시경)">🚿 하수구 막힘</button>
-          <button type="button" class="work-chip" data-work="보일러·수도 배관 수리">🔥 보일러·수도</button>
-          <button type="button" class="work-chip" data-work="전기·타일 공사(협력 시공)">⚡ 전기·타일</button>
-          <button type="button" class="work-chip" data-work="건축·토목·조경 공사">🚧 건축·토목·조경</button>
-          <button type="button" class="work-chip" data-work="흙·자재 운반(덤프트럭)">🚛 흙·자재 운반</button>
+          <button type="button" class="work-chip" data-work="수로관·배수로">🌊 수로관·배수로</button>
+          <button type="button" class="work-chip" data-work="누수 탐지">💧 누수 탐지</button>
+          <button type="button" class="work-chip" data-work="하수구 막힘">🚿 하수구 막힘</button>
+          <button type="button" class="work-chip" data-work="보일러·수도 수리">🔥 보일러·수도</button>
+          <button type="button" class="work-chip" data-work="전기·타일">⚡ 전기·타일</button>
+          <button type="button" class="work-chip" data-work="건축·토목·조경">🚧 건축·토목·조경</button>
+          <button type="button" class="work-chip" data-work="흙·자재 운반">🚛 흙·자재 운반</button>
         </div>
 
         <input type="text" id="memoInput" class="builder-input" placeholder="지역이나 간단한 상황을 적어 주세요 (예: 산청읍 / 마당 물이 안 빠져요)">
 
         <div class="builder-preview-label">
-          <span>완성된 문의 문구 (미리보기)</span>
+          <span>완성된 문의 문구 (미리보기) · <span class="char-count" id="charCount">0/60자</span></span>
           <span class="copy-toast" id="copyStatus"></span>
         </div>
         <textarea id="inquiryPreview" class="builder-textarea" readonly></textarea>
 
         <div class="builder-actions">
-          <a class="btn-primary span-2" id="smsSendBtn" href="sms:010-3002-4872?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%AF%B8%EB%8B%88%2602%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EC%95%88%EB%82%B4%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%ED%95%98%EC%8B%A4%20%EB%95%8C%20%EC%97%B0%EB%9D%BD%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 이 내용으로 문자 보내기</a>
+          <a class="btn-primary span-2" id="smsSendBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 이 내용으로 문자 보내기</a>
           <button type="button" class="btn-copy" onclick="copyInquiryText()">📋 문의 문구 복사하기</button>
           <a class="btn-outline" href="tel:010-3002-4872">📞 바로 전화로 문의하기</a>
         </div>
@@ -1242,19 +1304,19 @@
           <div class="service-group">
             <h4>굴착 · 토목 · 조경</h4>
             <ul>
-              <li>건축공사 · 토목공사</li>
-              <li>조경 · 마당 정리 · 터파기</li>
-              <li>수로관 · 배수로 공사</li>
-              <li>흙·자재 운반 (덤프 직영)</li>
+              <li><span>건축공사 · 토목공사</span><a class="mini-sms" data-sms-work="건축·토목" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>조경 · 마당 정리 · 터파기</span><a class="mini-sms" data-sms-work="마당 정리·터파기" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>수로관 · 배수로 공사</span><a class="mini-sms" data-sms-work="수로관·배수로" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>흙·자재 운반 (덤프 직영)</span><a class="mini-sms" data-sms-work="흙·자재 운반" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
             </ul>
           </div>
           <div class="service-group">
             <h4>배관 · 설비 · 전기 · 타일</h4>
             <ul>
-              <li>급배수 설비 · 보일러 설비</li>
-              <li>누수 탐지 · 배관내시경 진단</li>
-              <li>대형 고압세척 · 하수구 뚫기</li>
-              <li>전기 공사 · 타일 (협력 시공)</li>
+              <li><span>급배수 설비 · 보일러 설비</span><a class="mini-sms" data-sms-work="보일러·수도 수리" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>누수 탐지 · 배관내시경 진단</span><a class="mini-sms" data-sms-work="누수 탐지" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>대형 고압세척 · 하수구 뚫기</span><a class="mini-sms" data-sms-work="하수구 막힘" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>전기 공사 · 타일 (협력 시공)</span><a class="mini-sms" data-sms-work="전기·타일" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
             </ul>
           </div>
         </div>
@@ -1342,7 +1404,7 @@
         <div class="bottom-num">☎ 010-3002-4872</div>
       </div>
       <div class="bottom-btns">
-        <a class="bottom-sms" id="bottomSmsBtn" href="sms:010-3002-4872?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EB%AF%B8%EB%8B%88%2602%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EC%95%88%EB%82%B4%20%ED%8E%98%EC%9D%B4%EC%A7%80%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%83%81%EB%8B%B4%20%EA%B0%80%EB%8A%A5%ED%95%98%EC%8B%A4%20%EB%95%8C%20%EC%97%B0%EB%9D%BD%20%EB%B6%80%ED%83%81%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">💬 문자</a>
+        <a class="bottom-sms" id="bottomSmsBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 문자</a>
         <a class="bottom-call" href="tel:010-3002-4872">전화 상담</a>
       </div>
     </div>
@@ -1350,13 +1412,53 @@
 
   <script>
     var SMS_NUMBER = '010-3002-4872';
+    var SMS_MAX = 60;
     var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
+    // 문자 본문은 encodeURIComponent를 정확히 한 번만 거쳐 href에 넣습니다.
+    // (& → %26, 줄바꿈 → %0A)
     function smsHref(body) {
       // Android/PC는 ?body=, iOS는 &body= 형식을 사용합니다.
       var sep = isIOS ? '&body=' : '?body=';
       return 'sms:' + SMS_NUMBER + sep + encodeURIComponent(body);
+    }
+
+    // 본문에 URL 구분자로 해석될 수 있는 문자(&, #, ?, %)를 남기지 않습니다.
+    function cleanText(value) {
+      return String(value || '').replace(/[&?#%]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    // 요청 작업 이름을 한 건 문자(60자)에 들어가는 길이로 정리합니다.
+    function worksLabel(works) {
+      if (!works || works.length === 0) {
+        return '미정';
+      }
+      var MAX_WORK = 30;
+      var list = works.slice(0);
+      var label = list.join(', ');
+      while (label.length > MAX_WORK && list.length > 1) {
+        list.pop();
+        label = list.join(', ') + ' 외 ' + (works.length - list.length) + '건';
+      }
+      if (label.length > MAX_WORK) {
+        label = label.slice(0, MAX_WORK - 1) + '…';
+      }
+      return label;
+    }
+
+    function buildBody(works, memo) {
+      var head = '미니02굴삭기 문의드립니다.\n요청: ' + worksLabel(works);
+      var tail = '\n현장: ';
+      var room = SMS_MAX - (head + tail).length;
+      var m = cleanText(memo);
+      if (m && room >= 2) {
+        if (m.length > room) {
+          m = m.slice(0, room - 1).trim() + '…';
+        }
+        tail += m;
+      }
+      return head + tail;
     }
 
     function toggleFaq(btn) {
@@ -1369,32 +1471,20 @@
     var memoInput = document.getElementById('memoInput');
     var previewEl = document.getElementById('inquiryPreview');
     var statusEl = document.getElementById('copyStatus');
+    var charCountEl = document.getElementById('charCount');
     var smsBtn = document.getElementById('smsSendBtn');
     var heroSmsBtn = document.getElementById('heroSmsBtn');
     var bottomSmsBtn = document.getElementById('bottomSmsBtn');
 
-    function buildInquiryText() {
-      var lines = ['안녕하세요, 미니&02굴삭기 안내 페이지 보고 문의드립니다.'];
-      if (selectedWorks.length > 0) {
-        lines.push('요청 작업: ' + selectedWorks.join(', '));
-      } else {
-        lines.push('요청 작업: (위 버튼을 눌러 작업을 선택해 주세요)');
-      }
-      var memo = memoInput.value.trim();
-      if (memo) {
-        lines.push('현장/내용: ' + memo);
-      }
-      lines.push('상담 가능하실 때 연락 부탁드립니다.');
-      return lines.join('\n');
-    }
-
     function updateInquiryText() {
-      var text = buildInquiryText();
-      previewEl.value = text;
-      var href = smsHref(text);
-      if (smsBtn) { smsBtn.setAttribute('href', href); }
-      if (heroSmsBtn) { heroSmsBtn.setAttribute('href', href); }
-      if (bottomSmsBtn) { bottomSmsBtn.setAttribute('href', href); }
+      var body = buildBody(selectedWorks, memoInput.value);
+      previewEl.value = body;
+      if (charCountEl) {
+        charCountEl.textContent = body.length + '/' + SMS_MAX + '자';
+      }
+      if (smsBtn) { smsBtn.href = smsHref(body); }
+      if (heroSmsBtn) { heroSmsBtn.href = smsHref(body); }
+      if (bottomSmsBtn) { bottomSmsBtn.href = smsHref(body); }
     }
 
     chips.forEach(function (chip) {
@@ -1448,6 +1538,11 @@
         }
       }
     }
+
+    // 각 카드·분야의 ‘이거 해 주세요’ 버튼: 그 항목용 짧은 양식을 바로 문자로 엽니다.
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sms-work]'), function (el) {
+      el.href = smsHref(buildBody([el.getAttribute('data-sms-work')], ''));
+    });
 
     updateInquiryText();
   </script>
