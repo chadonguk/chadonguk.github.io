@@ -1004,6 +1004,64 @@
       }
     }
 
+    /* Work photos */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .work-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .work-grid .work-card:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin: 0;
+    }
+
+    .work-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--surface-alt);
+    }
+
+    .work-grid .work-card:first-child img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .work-card figcaption {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .work-card figcaption strong {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .work-card figcaption span {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
     /* Footer */
     .foot {
       margin-top: 40px;
@@ -1287,6 +1345,53 @@
           <a class="btn-outline" href="tel:010-3002-4872">📞 바로 전화로 문의하기</a>
         </div>
         <p class="sms-hint">※ 버튼을 눌러도 문자 앱이 열리지 않으면 ‘문의 문구 복사하기’로 복사해서 010-3002-4872로 보내 주세요.</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="works">
+      <div class="section-head">
+        <div class="section-kicker">REAL SITE PHOTOS</div>
+        <h2 class="section-title">실제 현장 사진</h2>
+        <p class="section-desc">경남 산청과 인근 지역에서 직접 한 작업들입니다.</p>
+      </div>
+      <div class="work-grid">
+        <figure class="work-card">
+          <img src="photos/work-01-yard.jpg" alt="마당 정리·터파기" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>마당 정리·터파기</strong><span>미니굴착기 035와 덤프트럭을 함께 투입해 좁은 마당도 주변 피해 없이 정리합니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-02-load.jpg" alt="잔토·자재 상차" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>잔토·자재 상차</strong><span>굴착기로 파낸 흙을 바로 덤프에 실어 운반까지 한 번에 마무리합니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-03-transport.jpg" alt="현장 출동" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>현장 출동</strong><span>장비를 직접 싣고 이동하니 일정이 밀리지 않고 추가 비용도 없습니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-04-bathroom.jpg" alt="욕실 배관·수도 수리" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>욕실 배관·수도 수리</strong><span>새는 곳을 찾아 최소 철거로 손봅니다. 마감까지 깔끔하게 정리합니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-05-sink.jpg" alt="싱크대 하부 누수" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>싱크대 하부 누수</strong><span>좁은 수납장 안쪽 배관도 장비로 진단해 정확하게 고칩니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-06-basin.jpg" alt="세면대·급배수 수리" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>세면대·급배수 수리</strong><span>노후 배관 교체부터 누수 보수까지 한 번에 처리합니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-07-dump.jpg" alt="6.5T 덤프 잔토 운반" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>6.5T 덤프 잔토 운반</strong><span>토사·폐기와·자재 운반을 외부 차량 없이 직영으로 처리합니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-08-drain.jpg" alt="우수관·배수로 점검" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>우수관·배수로 점검</strong><span>비 오는 날에도 막힌 배수로를 찾아 직접 뚫습니다.</span></figcaption>
+        </figure>
+        <figure class="work-card">
+          <img src="photos/work-09-excavator-load.jpg" alt="장비 상차·이동" loading="lazy" width="1400" height="1050">
+          <figcaption><strong>장비 상차·이동</strong><span>규모에 맞는 장비를 골라 현장에 바로 투입합니다.</span></figcaption>
+        </figure>
       </div>
     </section>
 
