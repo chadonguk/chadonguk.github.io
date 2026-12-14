@@ -632,9 +632,11 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
-      display: flex;
+      display: grid;
+      grid-template-columns: auto 1fr;
       align-items: center;
-      gap: 7px;
+      column-gap: 7px;
+      row-gap: 3px;
     }
 
     .service-group li::before {
@@ -918,7 +920,9 @@
     }
 
     .mini-sms {
-      margin-left: auto;
+      grid-column: 2;
+      justify-self: start;
+      margin-left: 0;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
@@ -940,15 +944,9 @@
       border-color: var(--accent);
     }
 
-    /* 좁은 화면에서는 분야 항목 버튼이 다음 줄로 내려가게 합니다. */
+    /* 분야 항목 버튼은 화면 폭과 상관없이 항상 설명 줄 아래에 옵니다. */
     @media (max-width: 560px) {
-      .service-group li {
-        flex-wrap: wrap;
-        row-gap: 3px;
-      }
-
       .mini-sms {
-        margin-left: 18px;
         font-size: 11px;
       }
     }
