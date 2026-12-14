@@ -779,21 +779,57 @@
       }
     }
 
+    .builder-field {
+      margin-bottom: 16px;
+    }
+
+    .builder-field-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin-bottom: 7px;
+    }
+
+    .builder-field-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .builder-field-help {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark, var(--accent));
+    }
+
     .builder-input {
+      display: block;
       width: 100%;
+      min-height: 88px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
       border-radius: 10px;
       color: var(--text);
       font-family: inherit;
-      font-size: 14px;
-      padding: 11px 13px;
-      margin-bottom: 14px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      padding: 12px 13px;
+      resize: vertical;
     }
 
     .builder-input:focus {
       outline: 2px solid var(--accent);
       border-color: transparent;
+    }
+
+    .builder-example {
+      margin: 7px 0 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .builder-preview-label {
@@ -1213,13 +1249,20 @@
           <button type="button" class="work-chip" data-work="흙·자재 운반">🚛 흙·자재 운반</button>
         </div>
 
-        <input type="text" id="memoInput" class="builder-input" placeholder="지역이나 간단한 상황을 적어 주세요 (예: 산청읍 / 마당 물이 안 빠져요)">
+        <div class="builder-field">
+          <label class="builder-field-label" for="memoInput">
+            <span class="builder-field-title">① 지역과 상황을 여기에 적어 주세요</span>
+            <span class="builder-field-help">여기에 쓰면 아래 문의 문구가 바로 바뀝니다</span>
+          </label>
+          <textarea id="memoInput" class="builder-input" rows="3" placeholder="어떤 일이 필요하신가요? 편하게 적어 주세요."></textarea>
+          <p class="builder-example">예) 산청읍 / 마당에 물이 안 빠져서 고여 있어요</p>
+        </div>
 
         <div class="builder-preview-label">
-          <span>완성된 문의 문구 (미리보기) · <span class="char-count" id="charCount">0/60자</span></span>
+          <span>② 완성된 문의 문구 (자동으로 만들어집니다) · <span class="char-count" id="charCount">0/60자</span></span>
           <span class="copy-toast" id="copyStatus"></span>
         </div>
-        <textarea id="inquiryPreview" class="builder-textarea" readonly></textarea>
+        <textarea id="inquiryPreview" class="builder-textarea" readonly aria-label="자동으로 만들어진 문의 문구"></textarea>
 
         <div class="builder-actions">
           <a class="btn-primary span-2" id="smsSendBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 이 내용으로 문자 보내기</a>
