@@ -1350,9 +1350,13 @@
 
   <script>
     var SMS_NUMBER = '010-3002-4872';
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
     function smsHref(body) {
-      return 'sms:' + SMS_NUMBER + '?body=' + encodeURIComponent(body);
+      // Android/PC는 ?body=, iOS는 &body= 형식을 사용합니다.
+      var sep = isIOS ? '&body=' : '?body=';
+      return 'sms:' + SMS_NUMBER + sep + encodeURIComponent(body);
     }
 
     function toggleFaq(btn) {
