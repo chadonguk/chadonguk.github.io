@@ -1349,7 +1349,7 @@
       display: block;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 0 4px rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
       animation: holiday-snow-fall linear infinite;
       will-change: transform;
     }
@@ -1995,15 +1995,15 @@
       var snow = document.createElement('div');
       snow.className = 'holiday-snow';
       snow.setAttribute('aria-hidden', 'true');
-      var count = window.innerWidth < 640 ? 16 : 26;
+      var count = window.innerWidth < 640 ? 20 : 30;
       for (var i = 0; i < count; i++) {
         var flake = document.createElement('span');
-        var size = (Math.random() * 2.4 + 1.8).toFixed(1);
+        var size = (Math.random() * 2.8 + 2.0).toFixed(1);
         flake.style.left = (Math.random() * 100).toFixed(2) + '%';
         flake.style.width = size + 'px';
         flake.style.height = size + 'px';
-        flake.style.opacity = (Math.random() * 0.34 + 0.3).toFixed(2);
-        flake.style.animationDuration = (Math.random() * 9 + 11).toFixed(1) + 's';
+        flake.style.opacity = (Math.random() * 0.36 + 0.34).toFixed(2);
+        flake.style.animationDuration = (Math.random() * 8 + 11).toFixed(1) + 's';
         flake.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
         flake.style.setProperty('--holiday-drift', (Math.random() * 44 - 22).toFixed(0) + 'px');
         snow.appendChild(flake);
