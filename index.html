@@ -1898,7 +1898,7 @@
   </div>
 
   <!-- [HOLIDAY 2026] 크리스마스 캐롤 배경음악 -->
-  <audio id="holiday-carol" loop preload="auto" src="media/christmas-carol.mp3?v=20261221-v1"></audio>
+  <audio id="holiday-carol" loop preload="auto" src="media/christmas-carol.mp3?v=20261221-v2"></audio>
   <button type="button" id="holidayMusicToggle" class="holiday-music-toggle is-off" aria-pressed="false" aria-label="크리스마스 캐롤 소리 켜기">🔇 캐롤 끔</button>
 
   <script>
@@ -2072,6 +2072,8 @@
   <!-- ============================================================
        [HOLIDAY 2026] 크리스마스 캐롤 배경음악
        - 첫 터치/클릭/키입력 1회에 자동 재생(은은한 볼륨 0.25).
+       - 스크롤처럼 터치가 드래그로 끝나면 브라우저가 play()를 거절할 수 있으므로,
+         실제 재생이 시작된 뒤에만 리스너를 해제하고, 그 전까지는 다음 탭(클릭)에서 다시 시도합니다.
        - 홍보영상이 재생 중이면 캐롤을 켜지 않고, 영상이 play되면 캐롤을 멈춥니다.
        - 토글로 직접 끄면 userMuted 상태를 기억해 다시 자동으로 켜지 않습니다.
        ============================================================ -->
@@ -2084,7 +2086,8 @@
 
       carol.volume = 0.25;
       var userMuted = false;
-      var firstEvents = ['pointerdown', 'click', 'keydown'];
+      var unlocked = false;
+      var firstEvents = ['pointerdown', 'touchend', 'click', 'keydown'];
 
       function updateToggle() {
         var playing = !carol.paused && !carol.ended;
@@ -2100,28 +2103,36 @@
         });
       }
 
+      function markUnlocked() {
+        if (unlocked) return;
+        unlocked = true;
+        stopFirstListeners();
+      }
+
       function tryStartCarol() {
-        if (userMuted) return null;
+        if (unlocked || userMuted) return null;
         if (video && !video.paused && !video.ended) return null;
-        var result = carol.play();
+        var result;
+        try {
+          result = carol.play();
+        } catch (err) {
+          return null;
+        }
         if (result && typeof result.then === 'function') {
-          result.then(stopFirstListeners).catch(function () {});
-        } else {
-          stopFirstListeners();
+          // 스크롤 직후의 터치는 User Activation으로 인정되지 않아 reject될 수 있다.
+          // 성공이 확인될 때만 리스너를 해제하고, 실패하면 다음 탭을 기다린다.
+          result.then(markUnlocked).catch(function () {});
+        } else if (!carol.paused) {
+          markUnlocked();
         }
         return result;
       }
 
       function onFirstInteraction(e) {
+        if (unlocked) return;
         if (toggle.contains(e.target)) return;
-        if (video && (e.target === video || video.contains(e.target))) {
-          stopFirstListeners();
-          return;
-        }
-        if (userMuted) {
-          stopFirstListeners();
-          return;
-        }
+        if (video && (e.target === video || video.contains(e.target))) return;
+        if (userMuted) return;
         if (video && !video.paused && !video.ended) return;
         tryStartCarol();
       }
@@ -2148,7 +2159,10 @@
         }
       });
 
-      carol.addEventListener('play', updateToggle);
+      carol.addEventListener('play', function () {
+        markUnlocked();
+        updateToggle();
+      });
       carol.addEventListener('pause', updateToggle);
       carol.addEventListener('ended', updateToggle);
 
