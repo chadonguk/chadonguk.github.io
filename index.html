@@ -1151,6 +1151,271 @@
       color: var(--text-sub);
     }
 
+    /* Work photo zoom trigger & lightbox */
+    .work-zoom {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .work-zoom:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: -3px;
+    }
+
+    .work-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(9, 13, 22, 0.72);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 6px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    body.photo-modal-open {
+      overflow: hidden;
+    }
+
+    .photo-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(9, 13, 22, 0.88);
+    }
+
+    .photo-modal[hidden] {
+      display: none;
+    }
+
+    .photo-modal-panel {
+      position: relative;
+      width: min(100%, 860px);
+      max-height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      overflow-y: auto;
+    }
+
+    .photo-modal-close {
+      align-self: flex-end;
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .photo-modal-img {
+      display: block;
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      background: #000000;
+      border-radius: 10px;
+    }
+
+    .photo-modal-cap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 0 2px;
+    }
+
+    .photo-modal-cap strong {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .photo-modal-cap span {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    .photo-modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .photo-modal-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .photo-modal-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Pre-inquiry checklist */
+    .prep-card {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .prep-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .prep-card .prep-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+
+    .prep-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .prep-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .prep-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    .prep-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .prep-list strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 1px;
+    }
+
+    /* Service area guide */
+    .area-guide {
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .area-guide h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .area-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .area-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent-dark);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .area-chip {
+        color: var(--accent-bright);
+      }
+    }
+
+    .area-guide p {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* Cost notice under process */
+    .cost-box {
+      margin-top: 12px;
+      line-height: 1.65;
+    }
+
     /* Footer */
     .foot {
       margin-top: 40px;
@@ -1561,9 +1826,9 @@
         <p class="section-desc">열네 살부터 현장에서 일해 온 대표가 직접 들려주는 35년 이야기 · 1분 36초</p>
       </div>
       <figure class="video-card">
-        <video class="promo-video" controls playsinline preload="metadata" poster="media/promo-poster.jpg?v=20261221-v22" width="1080" height="1920">
-          <source src="media/promo-web.mp4?v=20261221-v22" type="video/mp4">
-          사용 중인 브라우저에서 영상이 재생되지 않으면 <a href="media/promo-web.mp4?v=20261221-v22">영상을 내려받아</a> 재생해 주세요.
+        <video class="promo-video" controls playsinline preload="metadata" poster="media/promo-poster.jpg?v=20261221-v23" width="1080" height="1920">
+          <source src="media/promo-web.mp4?v=20261221-v23" type="video/mp4">
+          사용 중인 브라우저에서 영상이 재생되지 않으면 <a href="media/promo-web.mp4?v=20261221-v23">영상을 내려받아</a> 재생해 주세요.
         </video>
         <figcaption class="video-cap">
           <strong>미니&amp;02굴삭기 · 경남 산청</strong>
@@ -1683,6 +1948,17 @@
         </div>
         <p class="sms-hint">※ 버튼을 눌러도 문자 앱이 열리지 않으면 ‘문의 문구 복사하기’로 복사해서 010-3002-4872로 보내 주세요.</p>
       </div>
+
+      <div class="prep-card">
+        <h3>상담 전 알려 주시면 좋은 것 4가지</h3>
+        <p class="prep-desc">전화·문자로 아래 내용을 함께 알려 주시면 현장 상황을 더 정확히 확인할 수 있습니다.</p>
+        <ul class="prep-list">
+          <li><span class="prep-num">1</span><div><strong>위치</strong>산청읍·면 등 어느 지역의 어디인지</div></li>
+          <li><span class="prep-num">2</span><div><strong>원하는 작업</strong>마당 정리, 누수, 하수구 막힘 등 원하시는 일</div></li>
+          <li><span class="prep-num">3</span><div><strong>현장 상황·사진</strong>불편한 증상과 현장 사진이 있으면 함께</div></li>
+          <li><span class="prep-num">4</span><div><strong>원하는 시기</strong>희망하는 날짜나 시간대가 있으면 알려 주세요</div></li>
+        </ul>
+      </div>
     </section>
 
 
@@ -1690,7 +1966,7 @@
       <div class="section-head">
         <div class="section-kicker">REAL SITE PHOTOS</div>
         <h2 class="section-title">실제 현장 사진</h2>
-        <p class="section-desc">경남 산청과 인근 지역에서 직접 한 작업들입니다.</p>
+        <p class="section-desc">경남 산청과 인근 지역에서 직접 한 작업들입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
       </div>
       <div class="work-grid">
         <figure class="work-card">
@@ -1894,6 +2170,9 @@
           <p>작동·통수·누수 여부를 확인하고 깨끗이 정리 후 마칩니다.</p>
         </div>
       </div>
+      <div class="notice-box cost-box">
+        <strong>💰 비용·견적 안내:</strong> 작업 범위와 필요한 장비, 현장 상황에 따라 견적이 달라집니다. 전화·문자로 위치와 상황을 알려 주시면 필요한 장비를 확인하고, 현장 확인 후 작업 범위와 견적을 투명하게 안내해 드립니다.
+      </div>
     </section>
 
     <section class="section" id="scope">
@@ -1971,6 +2250,24 @@
             도배와 장판은 진행하지 않습니다. 굴삭기·토목·조경·수로관·급배수·누수탐지·보일러·전기·타일(협력 시공) 분야를 담당하고 있습니다.
           </div>
         </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>견적은 어떻게 받나요?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            전화·문자로 위치와 작업 내용을 알려 주시면 필요한 장비와 작업 범위를 확인한 뒤, 현장 확인 후 견적을 안내해 드립니다. 작업 범위와 현장 상황에 따라 금액이 달라집니다.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" onclick="toggleFaq(this)">
+            <span>출장 가능한 지역은 어디까지인가요?</span>
+            <span class="faq-arrow">▼</span>
+          </button>
+          <div class="faq-a">
+            경남 산청을 중심으로 진주·함양 등 인근 지역까지 출장 시공합니다. 방문을 원하시는 지역과 작업 내용을 전화·문자로 알려 주세요.
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1978,6 +2275,15 @@
       <div class="section-head">
         <div class="section-kicker">LOCATION &amp; CONTACT</div>
         <h2 class="section-title">오시는 길 및 상담 문의</h2>
+      </div>
+      <div class="area-guide">
+        <h3>출장 가능 지역</h3>
+        <div class="area-chips">
+          <span class="area-chip">📍 산청</span>
+          <span class="area-chip">📍 진주</span>
+          <span class="area-chip">📍 함양</span>
+        </div>
+        <p>경남 산청을 중심으로 진주·함양 등 인근 지역까지 출장 시공합니다. 방문을 원하시면 먼저 전화·문자로 위치와 작업 내용을 알려 주세요.</p>
       </div>
       <div class="loc-card">
         <div class="loc-addr">경남 산청군 산청읍 덕우지길 33-19</div>
@@ -2017,8 +2323,25 @@
   </div>
 
   <!-- [HOLIDAY 2026] 크리스마스 캐롤 배경음악 -->
-  <audio id="holiday-carol" loop preload="none" src="media/christmas-carol.mp3?v=20261221-v2"></audio>
+  <audio id="holiday-carol" loop preload="none" src="media/christmas-carol.mp3?v=20261221-v3"></audio>
   <button type="button" id="holidayMusicToggle" class="holiday-music-toggle is-off" aria-pressed="false" aria-label="크리스마스 캐롤 소리 켜기">🔇 캐롤 끔</button>
+
+  <!-- [PHOTO MODAL] 현장 사진 크게 보기 -->
+  <div class="photo-modal" id="photoModal" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle" hidden>
+    <div class="photo-modal-panel">
+      <button type="button" class="photo-modal-close" id="photoModalClose" aria-label="사진 크게 보기 닫기">✕</button>
+      <img class="photo-modal-img" id="photoModalImg" src="" alt="">
+      <div class="photo-modal-cap">
+        <strong id="photoModalTitle"></strong>
+        <span id="photoModalDesc"></span>
+      </div>
+      <div class="photo-modal-nav">
+        <button type="button" class="photo-modal-btn" id="photoModalPrev" aria-label="이전 사진">‹ 이전</button>
+        <span class="photo-modal-count" id="photoModalCount"></span>
+        <button type="button" class="photo-modal-btn" id="photoModalNext" aria-label="다음 사진">다음 ›</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     var SMS_NUMBER = '010-3002-4872';
@@ -2307,6 +2630,103 @@
       }
 
       updateToggle();
+    })();
+  </script>
+
+  <!-- [PHOTO MODAL] 현장 사진 크게 보기 스크립트 -->
+  <script>
+    (function () {
+      var modal = document.getElementById('photoModal');
+      var modalImg = document.getElementById('photoModalImg');
+      var modalTitle = document.getElementById('photoModalTitle');
+      var modalDesc = document.getElementById('photoModalDesc');
+      var modalCount = document.getElementById('photoModalCount');
+      var closeBtn = document.getElementById('photoModalClose');
+      var prevBtn = document.getElementById('photoModalPrev');
+      var nextBtn = document.getElementById('photoModalNext');
+      if (!modal || !modalImg || !closeBtn || !prevBtn || !nextBtn) return;
+
+      var items = [];
+      Array.prototype.forEach.call(document.querySelectorAll('#works .work-card'), function (card) {
+        var img = card.querySelector('img');
+        var strong = card.querySelector('figcaption strong');
+        var desc = card.querySelector('figcaption span');
+        if (!img) return;
+        var index = items.length;
+        items.push({
+          src: img.getAttribute('src'),
+          alt: img.getAttribute('alt') || '',
+          title: strong ? strong.textContent : '',
+          desc: desc ? desc.textContent : ''
+        });
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'work-zoom';
+        btn.setAttribute('aria-label', (img.getAttribute('alt') || '현장 사진') + ' 크게 보기');
+        img.parentNode.insertBefore(btn, img);
+        btn.appendChild(img);
+        var hint = document.createElement('span');
+        hint.className = 'work-zoom-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = '🔍 크게 보기';
+        btn.appendChild(hint);
+        btn.addEventListener('click', function () {
+          openModal(index, btn);
+        });
+      });
+
+      if (!items.length) return;
+      var current = 0;
+      var lastTrigger = null;
+
+      function render() {
+        var item = items[current];
+        modalImg.src = item.src;
+        modalImg.alt = item.alt;
+        modalTitle.textContent = item.title;
+        modalDesc.textContent = item.desc;
+        modalCount.textContent = (current + 1) + ' / ' + items.length;
+      }
+
+      function openModal(index, trigger) {
+        current = index;
+        lastTrigger = trigger || null;
+        render();
+        modal.hidden = false;
+        document.body.classList.add('photo-modal-open');
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('photo-modal-open');
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+          lastTrigger.focus();
+        }
+      }
+
+      function step(dir) {
+        current = (current + dir + items.length) % items.length;
+        render();
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      prevBtn.addEventListener('click', function () { step(-1); });
+      nextBtn.addEventListener('click', function () { step(1); });
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (modal.hidden) return;
+        if (e.key === 'Escape') {
+          closeModal();
+        } else if (e.key === 'ArrowLeft') {
+          step(-1);
+        } else if (e.key === 'ArrowRight') {
+          step(1);
+        }
+      });
     })();
   </script>
 </body>
