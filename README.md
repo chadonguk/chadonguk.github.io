@@ -2,7 +2,7 @@
 
 경남 산청 **미니&02굴삭기**의 소개 페이지입니다. GitHub Pages로 서비스됩니다.
 
-- 사이트 주소: https://ckwlstks0330-cmd.github.io/mini02-excavator/
+- 사이트 주소: https://chadonguk.github.io/
 - 상담·문자: 010-3002-4872
 - 주소: 경남 산청군 산청읍 덕우지길 33-19
 
