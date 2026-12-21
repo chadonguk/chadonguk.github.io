@@ -1368,6 +1368,59 @@
         display: none;
       }
     }
+
+    /* 크리스마스 캐롤 플로팅 ON/OFF 필 */
+    .holiday-music-toggle {
+      position: fixed;
+      right: 14px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 178, 108, 0.62);
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.96) 0%, rgba(17, 94, 89, 0.96) 100%);
+      color: #f5e8cb;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+
+    .holiday-music-toggle:active {
+      transform: scale(0.96);
+    }
+
+    .holiday-music-toggle.is-off {
+      background: rgba(245, 244, 239, 0.95);
+      color: var(--accent-dark);
+      border-color: rgba(176, 138, 69, 0.5);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .holiday-music-toggle.is-off {
+        background: rgba(30, 41, 59, 0.95);
+        color: #cbd5e1;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .holiday-music-toggle {
+        right: 22px;
+        bottom: calc(88px + env(safe-area-inset-bottom));
+      }
+    }
     /* ============================================================
        [/HOLIDAY 2026]
        ============================================================ */
@@ -1844,6 +1897,10 @@
     </div>
   </div>
 
+  <!-- [HOLIDAY 2026] 크리스마스 캐롤 배경음악 -->
+  <audio id="holiday-carol" loop preload="auto" src="media/christmas-carol.mp3?v=20261221-v1"></audio>
+  <button type="button" id="holidayMusicToggle" class="holiday-music-toggle is-off" aria-pressed="false" aria-label="크리스마스 캐롤 소리 켜기">🔇 캐롤 끔</button>
+
   <script>
     var SMS_NUMBER = '010-3002-4872';
     var SMS_MAX = 60;
@@ -2009,6 +2066,99 @@
         snow.appendChild(flake);
       }
       hero.insertBefore(snow, hero.firstChild);
+    })();
+  </script>
+
+  <!-- ============================================================
+       [HOLIDAY 2026] 크리스마스 캐롤 배경음악
+       - 첫 터치/클릭/키입력 1회에 자동 재생(은은한 볼륨 0.25).
+       - 홍보영상이 재생 중이면 캐롤을 켜지 않고, 영상이 play되면 캐롤을 멈춥니다.
+       - 토글로 직접 끄면 userMuted 상태를 기억해 다시 자동으로 켜지 않습니다.
+       ============================================================ -->
+  <script>
+    (function () {
+      var carol = document.getElementById('holiday-carol');
+      var toggle = document.getElementById('holidayMusicToggle');
+      var video = document.querySelector('.promo-video');
+      if (!carol || !toggle) return;
+
+      carol.volume = 0.25;
+      var userMuted = false;
+      var firstEvents = ['pointerdown', 'click', 'keydown'];
+
+      function updateToggle() {
+        var playing = !carol.paused && !carol.ended;
+        toggle.textContent = playing ? '🎄 캐롤 ON' : '🔇 캐롤 끔';
+        toggle.classList.toggle('is-off', !playing);
+        toggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        toggle.setAttribute('aria-label', playing ? '크리스마스 캐롤 소리 끄기' : '크리스마스 캐롤 소리 켜기');
+      }
+
+      function stopFirstListeners() {
+        firstEvents.forEach(function (type) {
+          document.removeEventListener(type, onFirstInteraction, true);
+        });
+      }
+
+      function tryStartCarol() {
+        if (userMuted) return null;
+        if (video && !video.paused && !video.ended) return null;
+        var result = carol.play();
+        if (result && typeof result.then === 'function') {
+          result.then(stopFirstListeners).catch(function () {});
+        } else {
+          stopFirstListeners();
+        }
+        return result;
+      }
+
+      function onFirstInteraction(e) {
+        if (toggle.contains(e.target)) return;
+        if (video && (e.target === video || video.contains(e.target))) {
+          stopFirstListeners();
+          return;
+        }
+        if (userMuted) {
+          stopFirstListeners();
+          return;
+        }
+        if (video && !video.paused && !video.ended) return;
+        tryStartCarol();
+      }
+
+      firstEvents.forEach(function (type) {
+        document.addEventListener(type, onFirstInteraction, true);
+      });
+
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        stopFirstListeners();
+        if (!carol.paused && !carol.ended) {
+          userMuted = true;
+          carol.pause();
+        } else {
+          userMuted = false;
+          if (video && !video.paused && !video.ended) {
+            video.pause();
+          }
+          var result = carol.play();
+          if (result && typeof result.catch === 'function') {
+            result.catch(function () {});
+          }
+        }
+      });
+
+      carol.addEventListener('play', updateToggle);
+      carol.addEventListener('pause', updateToggle);
+      carol.addEventListener('ended', updateToggle);
+
+      if (video) {
+        video.addEventListener('play', function () {
+          if (!carol.paused) carol.pause();
+        });
+      }
+
+      updateToggle();
     })();
   </script>
 </body>
