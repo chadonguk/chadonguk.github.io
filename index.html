@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="미니&amp;02굴삭기 대표와 보유 장비 그림">
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9A%9C%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(-2 10) scale(.52)' fill='none'%3E%3Crect x='20' y='122' width='110' height='22' rx='11' fill='%2364748b'/%3E%3Crect x='30' y='92' width='84' height='30' rx='6' fill='%23f59e0b'/%3E%3Cpath d='M48 50h36l14 42H42l6-42z' fill='%23fbbf24'/%3E%3Cpath d='M54 57h24l9 26H50l4-26z' fill='%231e293b'/%3E%3Cpath d='M112 96l36-46 28 24-10 38' stroke='%23f59e0b' stroke-width='11' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M166 112l24 8-8 22-22-10 6-20z' fill='%2364748b'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -494,6 +494,20 @@
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
+    }
+
+    /* 폭이 좁은 휴대폰(화면 크게 설정)에서 카드가 화면을 밀어내지 않게 */
+    @media (max-width: 379px) {
+      .problem-card {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+    }
+
+    @media (max-width: 349px) {
+      .problem-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .problem-icon {
@@ -1836,6 +1850,172 @@
     .holiday-over body {
       padding-bottom: calc(88px + env(safe-area-inset-bottom));
     }
+
+    /* ============================================================
+       [2026-12-22 3차] 손님이 보기 쉽게 다듬은 값
+       - 되돌리려면 이 덩어리만 지우면 됩니다.
+       ============================================================ */
+
+    /* 어르신 손님에게 필요 없는 영어 작은 제목은 숨김 */
+    .section-kicker {
+      display: none;
+    }
+
+    /* 글자는 모두 14px 이상 */
+    .top-strip,
+    .hero-badge,
+    .stat-label,
+    .jump-link,
+    .trust-num,
+    .equip-spec,
+    .step-badge,
+    .prep-num,
+    .work-zoom-hint,
+    .card-sms,
+    .mini-sms,
+    .area-chip,
+    .bottom-num,
+    .memo-cut,
+    .builder-field-help,
+    .builder-example,
+    .builder-preview-label,
+    .copy-toast,
+    .sms-hint,
+    .video-cap .video-hint {
+      font-size: 14px;
+    }
+
+    .builder-field-title {
+      font-size: 15px;
+    }
+
+    /* 첫 화면: 하는 일 한 줄 */
+    .hero-lead strong,
+    .hero-works {
+      display: block;
+    }
+
+    .hero-works {
+      margin: 3px 0 5px;
+      color: #5eead4;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .hero-works,
+    .stat-label {
+      text-wrap: balance;
+    }
+
+    .equip-icon svg {
+      width: 34px;
+      height: auto;
+    }
+
+    /* 첫 화면의 전화 버튼이 보이는 동안 아래쪽 줄을 숨김 (아래 [BAR] 스크립트) */
+    .bottom-bar.is-ready {
+      transition: transform 0.22s ease, visibility 0.22s;
+    }
+
+    .bottom-bar.is-away {
+      transform: translateY(110%);
+      visibility: hidden;
+    }
+
+    .bottom-num {
+      white-space: nowrap;
+    }
+
+    /* 글씨가 커서 번호가 잘리면 번호 대신 버튼을 넓게 씀 */
+    .bottom-bar.is-tight .bottom-info {
+      display: none;
+    }
+
+    .bottom-bar.is-tight .bottom-btns,
+    .bottom-bar.is-tight .bottom-btns a {
+      flex: 1;
+      text-align: center;
+    }
+
+    /* 글씨를 크게 쓰는 휴대폰에서 화면이 옆으로 밀리지 않게 */
+    .hero-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card-sms,
+    .mini-sms {
+      white-space: normal;
+    }
+
+    @media (max-width: 639px) {
+      .problem-grid,
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      /* 사진: 첫 장만 크게, 나머지는 두 칸씩 */
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .work-grid .work-card:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .work-card:not(:first-child) figcaption {
+        padding: 10px 11px 12px;
+      }
+
+      .work-card:not(:first-child) .work-zoom-hint {
+        display: none;
+      }
+    }
+
+    /* 휴대폰 첫 화면: 번호는 큰 전화 버튼에 한 번만 */
+    @media (max-width: 519px) {
+      .top-strip a {
+        display: none;
+      }
+
+      .hero-badge {
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        margin-bottom: 16px;
+      }
+
+      .hero-stats {
+        margin-bottom: 14px;
+      }
+
+      .stat-box {
+        padding-left: 6px;
+        padding-right: 6px;
+      }
+    }
+
+    @media (max-width: 389px) {
+      .card-sms {
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+    }
+
+    @media (max-width: 349px) {
+      .problem-grid,
+      .work-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bottom-bar.is-ready {
+        transition: none;
+      }
+    }
   </style>
   <style id="holidayStyle">
     /* ============================================================
@@ -2038,6 +2218,13 @@
       transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
     }
 
+    /* 좁은 화면의 첫 화면: 인사 배지 오른쪽에 둠 (자리는 아래 스크립트가 정함) */
+    .holiday-music-toggle.at-badge {
+      position: absolute;
+      right: 16px;
+      bottom: auto;
+    }
+
     .holiday-music-toggle:active {
       transform: scale(0.96);
     }
@@ -2178,13 +2365,13 @@
       height: 1.05em;
       margin-left: 0.34em;
       vertical-align: -0.14em;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M5.5%2021.5c2.6-8.6%208.4-12.6%2013.6-12.8-1%206.2-5%2011-13.6%2012.8z'%20fill='%232f8a73'/%3E%3Cpath%20d='M26.5%2021.5c-2.6-8.6-8.4-12.6-13.6-12.8%201%206.2%205%2011%2013.6%2012.8z'%20fill='%231e6a5a'/%3E%3Cpath%20d='M16.8%2010.2c1.6%203.4%202.3%206.7%201.9%2010.2'%20stroke='%23d6b26c'%20stroke-width='1.2'%20fill='none'%20stroke-linecap='round'/%3E%3Ccircle%20cx='15.8'%20cy='21.4'%20r='2.3'%20fill='%23a83246'/%3E%3Ccircle%20cx='20.4'%20cy='19.8'%20r='2'%20fill='%238f2538'/%3E%3Ccircle%20cx='12.4'%20cy='20.2'%20r='1.9'%20fill='%23b33a4d'/%3E%3Cpath%20d='M13.4%2025.4c2%201.5%203.8%201.5%205.8%200'%20stroke='%23d6b26c'%20stroke-width='1.3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M15%2018.5Q12.6%2015.2%2011.9%2010.6%209%2011.4%206.6%207.9%204.3%209.5%201.2%208.6%203.2%2011.2%202.4%2014.4%205.4%2015.8%206.4%2019.4%2010.2%2017.4%2015%2018.5Z'%20fill='%232b8a72'/%3E%3Cpath%20d='M15%2018.5Q12.6%2015.2%2011.9%2010.6%209%2011.4%206.6%207.9%204.3%209.5%201.2%208.6%203.2%2011.2%202.4%2014.4%205.4%2015.8%206.4%2019.4%2010.2%2017.4%2015%2018.5Z'%20transform='matrix(-1%200%200%201%2032%200)'%20fill='%231f7361'/%3E%3Cpath%20d='M13.4%2017.4%204.6%2011M18.6%2017.4%2027.4%2011'%20stroke='%23a9d6c8'%20stroke-width='1'%20stroke-linecap='round'%20fill='none'/%3E%3Ccircle%20cx='12.8'%20cy='22'%20r='3'%20fill='%23a32f3f'/%3E%3Ccircle%20cx='19.2'%20cy='22'%20r='3'%20fill='%23a32f3f'/%3E%3Ccircle%20cx='16'%20cy='17.4'%20r='3.1'%20fill='%23bf4152'/%3E%3C/svg%3E") center / contain no-repeat;
       pointer-events: none;
     }
 
     @media (prefers-color-scheme: dark) {
       .section-title::after {
-        background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M5.5%2021.5c2.6-8.6%208.4-12.6%2013.6-12.8-1%206.2-5%2011-13.6%2012.8z'%20fill='%2346b899'/%3E%3Cpath%20d='M26.5%2021.5c-2.6-8.6-8.4-12.6-13.6-12.8%201%206.2%205%2011%2013.6%2012.8z'%20fill='%232f8f7a'/%3E%3Cpath%20d='M16.8%2010.2c1.6%203.4%202.3%206.7%201.9%2010.2'%20stroke='%23e8c680'%20stroke-width='1.2'%20fill='none'%20stroke-linecap='round'/%3E%3Ccircle%20cx='15.8'%20cy='21.4'%20r='2.3'%20fill='%23d97183'/%3E%3Ccircle%20cx='20.4'%20cy='19.8'%20r='2'%20fill='%23c25568'/%3E%3Ccircle%20cx='12.4'%20cy='20.2'%20r='1.9'%20fill='%23e08a98'/%3E%3Cpath%20d='M13.4%2025.4c2%201.5%203.8%201.5%205.8%200'%20stroke='%23e8c680'%20stroke-width='1.3'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E");
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cpath%20d='M15%2018.5Q12.6%2015.2%2011.9%2010.6%209%2011.4%206.6%207.9%204.3%209.5%201.2%208.6%203.2%2011.2%202.4%2014.4%205.4%2015.8%206.4%2019.4%2010.2%2017.4%2015%2018.5Z'%20fill='%2346b592'/%3E%3Cpath%20d='M15%2018.5Q12.6%2015.2%2011.9%2010.6%209%2011.4%206.6%207.9%204.3%209.5%201.2%208.6%203.2%2011.2%202.4%2014.4%205.4%2015.8%206.4%2019.4%2010.2%2017.4%2015%2018.5Z'%20transform='matrix(-1%200%200%201%2032%200)'%20fill='%23339a7a'/%3E%3Cpath%20d='M13.4%2017.4%204.6%2011M18.6%2017.4%2027.4%2011'%20stroke='%23c9eadf'%20stroke-width='1'%20stroke-linecap='round'%20fill='none'/%3E%3Ccircle%20cx='12.8'%20cy='22'%20r='3'%20fill='%23cf5a6c'/%3E%3Ccircle%20cx='19.2'%20cy='22'%20r='3'%20fill='%23cf5a6c'/%3E%3Ccircle%20cx='16'%20cy='17.4'%20r='3.1'%20fill='%23e27786'/%3E%3C/svg%3E");
       }
     }
 
@@ -2377,7 +2564,7 @@
     .holiday-footer-scene svg {
       display: block;
       width: 100%;
-      height: clamp(104px, 12.5vw, 240px);
+      height: max(104px, 12.5vw);
     }
 
     .holiday-foot-greet {
@@ -2409,6 +2596,12 @@
     .holiday-snow span.is-near {
       filter: blur(0.4px);
       box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+    }
+
+    .holiday-badge,
+    .holiday-music-toggle,
+    .holiday-foot-greet {
+      font-size: 14px;
     }
 
     /* ============================================================
@@ -2467,7 +2660,8 @@
             <circle cx="10" cy="16" r="1.1" fill="#d7e3ea" opacity="0.55"/>
           </svg></h1>
           <p class="hero-lead">
-            <strong>작은 집수리부터 토목·건축 공사까지 한 번에 해결합니다.</strong><br>
+            <strong>작은 집수리부터 토목·건축 공사까지 한 번에 해결합니다.</strong>
+          <span class="hero-works">마당&nbsp;정리&nbsp;· 배수로&nbsp;· 누수&nbsp;· 하수구&nbsp;막힘&nbsp;· 보일러&nbsp;· 수도&nbsp;· 전기&nbsp;· 타일</span>
             직접 보유한 장비와 35년 이상의 노하우로 안전하고 꼼꼼하게 시공해 드립니다.
           </p>
         </div>
@@ -2514,12 +2708,13 @@
   <nav class="jump-bar">
     <div class="jump-inner">
       <a class="jump-link" href="#video">소개 영상</a>
+      <a class="jump-link" href="#cases">하는 일</a>
+      <a class="jump-link" href="#works">현장 사진</a>
+      <a class="jump-link" href="#inquiry">문자 보내기</a>
       <a class="jump-link" href="#why">강점</a>
-      <a class="jump-link" href="#cases">의뢰 사례</a>
-      <a class="jump-link" href="#inquiry">문의 문구 만들기</a>
       <a class="jump-link" href="#equipment">보유 장비</a>
-      <a class="jump-link" href="#process">진행 절차</a>
-      <a class="jump-link" href="#scope">작업 분야</a>
+      <a class="jump-link" href="#process">진행 순서</a>
+      <a class="jump-link" href="#scope">작업 목록</a>
       <a class="jump-link" href="#faq">자주 묻는 질문</a>
       <a class="jump-link" href="#location">오시는 길</a>
     </div>
@@ -2572,53 +2767,6 @@
       </svg>
     </div>
 
-    <section class="section" id="why">
-      <div class="section-head">
-        <div class="section-kicker">WHY MINI&amp;02</div>
-        <h2 class="section-title">믿고 맡기실 수 있는 3가지 이유</h2>
-      </div>
-      <div class="trust-grid">
-        <div class="trust-card">
-          <span class="trust-num">01 · 직영 장비</span>
-          <h3>장비 임대 거품 없는 합리적 시공</h3>
-          <p>굴착기·덤프·고압세척기·내시경을 직접 보유하고 있어 장비 대여 부담 없이 빠르게 출동합니다.</p>
-        </div>
-        <div class="trust-card">
-          <span class="trust-num">02 · 비파괴 진단</span>
-          <h3>무작정 깨지 않고 카메라로 먼저 확인</h3>
-          <p>배관내시경과 누수탐지 장비로 원인을 먼저 찾아 꼭 필요한 부분만 정밀하게 작업합니다.</p>
-        </div>
-        <div class="trust-card">
-          <span class="trust-num">03 · 원스톱 해결</span>
-          <h3>굴착부터 설비·전기·타일까지 한 번에</h3>
-          <p>여러 업체를 따로 부를 필요 없이 작은 수리부터 큰 공사까지 책임지고 이어서 시공합니다.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="holiday-divider xmas-only" aria-hidden="true">
-      <svg viewBox="0 0 440 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-          <path d="M0 13H128M312 13H440" stroke-opacity=".5"/>
-          <path d="M133 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
-          <path d="M298 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
-          <g transform="translate(220 13)">
-            <path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/>
-            <path d="M0-7l-2.1-2.1M0-7l2.1-2.1M0 7l-2.1 2.1M0 7l2.1 2.1M-6.1-3.5l-.7-2.7M-6.1-3.5l2.7-.7M6.1 3.5l.7 2.7M6.1 3.5l-2.7.7M-6.1 3.5l-2.7.7M-6.1 3.5l-.7 2.7M6.1-3.5l2.7-.7M6.1-3.5l.7-2.7" stroke-width="1.1"/>
-            <circle r="2.1" fill="currentColor" stroke="none"/>
-          </g>
-        </g>
-        <g class="divider-pine" fill="currentColor">
-          <path d="M176 18c-5-5.8-11.5-8-18-7.4 2.6 5.8 8.6 8.6 18 7.4z" opacity=".9"/>
-          <path d="M264 18c5-5.8 11.5-8 18-7.4-2.6 5.8-8.6 8.6-18 7.4z" opacity=".9"/>
-        </g>
-        <g class="divider-berry" fill="currentColor">
-          <circle cx="182.5" cy="19" r="2.2"/>
-          <circle cx="257.5" cy="19" r="2.2"/>
-        </g>
-      </svg>
-    </div>
-
     <section class="section" id="cases">
       <div class="section-head">
         <div class="section-kicker">WHEN YOU NEED US</div>
@@ -2629,7 +2777,7 @@
         <div class="problem-card">
           <div class="problem-icon">🏡</div>
           <h3>마당 정리·터파기</h3>
-          <p>좁은 골목길이나 집 앞 마당도 미니 굴착기로 주변 피해 없이 깔끔하게 작업합니다.</p>
+          <p>좁은 골목길이나 집 앞 마당도 미니굴착기로 주변 피해 없이 깔끔하게 작업합니다.</p>
           <a class="card-sms" data-sms-work="마당 정리·터파기" href="sms:010-3002-4872">💬 이거 해 주세요</a>
         </div>
         <div class="problem-card">
@@ -2664,86 +2812,6 @@
         </div>
       </div>
     </section>
-
-    <div class="holiday-divider xmas-only" aria-hidden="true">
-      <svg viewBox="0 0 440 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-          <path d="M0 13H128M312 13H440" stroke-opacity=".5"/>
-          <path d="M133 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
-          <path d="M298 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
-          <g transform="translate(220 13)">
-            <path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/>
-            <path d="M0-7l-2.1-2.1M0-7l2.1-2.1M0 7l-2.1 2.1M0 7l2.1 2.1M-6.1-3.5l-.7-2.7M-6.1-3.5l2.7-.7M6.1 3.5l.7 2.7M6.1 3.5l-2.7.7M-6.1 3.5l-2.7.7M-6.1 3.5l-.7 2.7M6.1-3.5l2.7-.7M6.1-3.5l.7-2.7" stroke-width="1.1"/>
-            <circle r="2.1" fill="currentColor" stroke="none"/>
-          </g>
-        </g>
-        <g class="divider-pine" fill="currentColor">
-          <path d="M176 18c-5-5.8-11.5-8-18-7.4 2.6 5.8 8.6 8.6 18 7.4z" opacity=".9"/>
-          <path d="M264 18c5-5.8 11.5-8 18-7.4-2.6 5.8-8.6 8.6-18 7.4z" opacity=".9"/>
-        </g>
-        <g class="divider-berry" fill="currentColor">
-          <circle cx="182.5" cy="19" r="2.2"/>
-          <circle cx="257.5" cy="19" r="2.2"/>
-        </g>
-      </svg>
-    </div>
-
-    <section class="section" id="inquiry">
-      <div class="section-head">
-        <div class="section-kicker">QUICK INQUIRY</div>
-        <h2 class="section-title">원하는 작업 선택 · 문의 문구 만들기</h2>
-        <p class="section-desc">필요한 작업을 누르면 문의 문구가 자동으로 만들어집니다. 아래 <strong>‘이 내용으로 문자 보내기’</strong>를 누르면 문자 앱에 그대로 입력된 채로 열립니다.</p>
-      </div>
-      <div class="builder-card">
-        <div class="chip-grid" id="workChips">
-          <button type="button" class="work-chip" data-work="마당 정리·터파기">🏡 마당 정리·터파기</button>
-          <button type="button" class="work-chip" data-work="수로관·배수로">🌊 수로관·배수로</button>
-          <button type="button" class="work-chip" data-work="누수 탐지">💧 누수 탐지</button>
-          <button type="button" class="work-chip" data-work="하수구 막힘">🚿 하수구 막힘</button>
-          <button type="button" class="work-chip" data-work="보일러·수도 수리">🔥 보일러·수도</button>
-          <button type="button" class="work-chip" data-work="전기·타일">⚡ 전기·타일</button>
-          <button type="button" class="work-chip" data-work="건축·토목·조경">🚧 건축·토목·조경</button>
-          <button type="button" class="work-chip" data-work="흙·자재 운반">🚛 흙·자재 운반</button>
-        </div>
-
-        <div class="builder-field">
-          <label class="builder-field-label" for="memoInput">
-            <span class="builder-field-title">① 지역과 상황을 여기에 적어 주세요</span>
-            <span class="builder-field-help">여기에 쓰면 아래 문의 문구가 바로 바뀝니다</span>
-          </label>
-          <textarea id="memoInput" class="builder-input" rows="3" placeholder="어떤 일이 필요하신가요? 편하게 적어 주세요."></textarea>
-          <p class="builder-example">예) 산청읍 / 마당에 물이 안 빠져서 고여 있어요</p>
-          <p class="memo-cut" id="memoCut" role="status" hidden>글이 길어 뒷부분이 빠졌습니다. 문자 앱이 열리면 이어서 적어 주세요.</p>
-        </div>
-
-        <div class="builder-preview-label">
-          <span>② 완성된 문의 문구 (자동으로 만들어집니다) · <span class="char-count" id="charCount">0/60자</span></span>
-          <span class="copy-toast" id="copyStatus"></span>
-        </div>
-        <textarea id="inquiryPreview" class="builder-textarea" readonly aria-label="자동으로 만들어진 문의 문구"></textarea>
-
-        <div class="builder-actions">
-          <a class="btn-primary span-2" id="smsSendBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 이 내용으로 문자 보내기</a>
-          <a class="btn-kakao" id="kakaoSendBtn" data-kakao target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4C6.8 4 2.6 7.2 2.6 11.2c0 2.5 1.7 4.7 4.2 6l-.8 3.1c-.1.4.3.7.6.5l3.8-2.5c.5.1 1 .1 1.6.1 5.2 0 9.4-3.2 9.4-7.2S17.2 4 12 4z"/></svg>이 내용 복사하고 카톡 열기</a>
-          <button type="button" class="btn-copy" onclick="copyInquiryText()">📋 문의 문구 복사하기</button>
-          <a class="btn-outline" href="tel:010-3002-4872">📞 바로 전화로 문의하기</a>
-        </div>
-        <p class="sms-hint">※ 버튼을 눌러도 문자 앱이 열리지 않으면 ‘문의 문구 복사하기’로 복사해서 010-3002-4872로 보내 주세요.</p>
-        <p class="sms-hint" data-kakao hidden>※ 카톡은 문의 글이 저절로 들어가지 않습니다. 버튼을 누르면 글이 복사되니, 열린 카톡 창에 붙여 넣어 보내 주세요. 현장 사진도 함께 보낼 수 있습니다.</p>
-      </div>
-
-      <div class="prep-card">
-        <h3>상담 전 알려 주시면 좋은 것 4가지</h3>
-        <p class="prep-desc">전화·문자로 아래 내용을 함께 알려 주시면 현장 상황을 더 정확히 확인할 수 있습니다.</p>
-        <ul class="prep-list">
-          <li><span class="prep-num">1</span><div><strong>위치</strong>산청읍·면 등 어느 지역의 어디인지</div></li>
-          <li><span class="prep-num">2</span><div><strong>원하는 작업</strong>마당 정리, 누수, 하수구 막힘 등 원하시는 일</div></li>
-          <li><span class="prep-num">3</span><div><strong>현장 상황·사진</strong>불편한 증상과 현장 사진이 있으면 함께</div></li>
-          <li><span class="prep-num">4</span><div><strong>원하는 시기</strong>희망하는 날짜나 시간대가 있으면 알려 주세요</div></li>
-        </ul>
-      </div>
-    </section>
-
 
     <div class="holiday-divider xmas-only" aria-hidden="true">
       <svg viewBox="0 0 440 26" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2922,6 +2990,133 @@
       </svg>
     </div>
 
+    <section class="section" id="inquiry">
+      <div class="section-head">
+        <div class="section-kicker">QUICK INQUIRY</div>
+        <h2 class="section-title">작업 고르고 문자 보내기</h2>
+        <p class="section-desc">필요한 작업을 누르면 문의 문구가 자동으로 만들어집니다. 아래 <strong>‘이 내용으로 문자 보내기’</strong>를 누르면 문자 앱에 그대로 입력된 채로 열립니다.</p>
+      </div>
+      <div class="builder-card">
+        <div class="chip-grid" id="workChips">
+          <button type="button" class="work-chip" data-work="마당 정리·터파기">🏡 마당 정리·터파기</button>
+          <button type="button" class="work-chip" data-work="수로관·배수로">🌊 수로관·배수로</button>
+          <button type="button" class="work-chip" data-work="누수 탐지">💧 누수 탐지</button>
+          <button type="button" class="work-chip" data-work="하수구 막힘">🚿 하수구 막힘</button>
+          <button type="button" class="work-chip" data-work="보일러·수도 수리">🔥 보일러·수도</button>
+          <button type="button" class="work-chip" data-work="전기·타일">⚡ 전기·타일</button>
+          <button type="button" class="work-chip" data-work="건축·토목·조경">🚧 건축·토목·조경</button>
+          <button type="button" class="work-chip" data-work="흙·자재 운반">🚛 흙·자재 운반</button>
+        </div>
+
+        <div class="builder-field">
+          <label class="builder-field-label" for="memoInput">
+            <span class="builder-field-title">① 지역과 상황을 여기에 적어 주세요</span>
+            <span class="builder-field-help">여기에 쓰면 아래 문의 문구가 바로 바뀝니다</span>
+          </label>
+          <textarea id="memoInput" class="builder-input" rows="3" placeholder="어떤 일이 필요하신가요? 편하게 적어 주세요."></textarea>
+          <p class="builder-example">예) 산청읍 / 마당에 물이 안 빠져서 고여 있어요</p>
+          <p class="memo-cut" id="memoCut" role="status" hidden>글이 길어 뒷부분이 빠졌습니다. 문자 앱이 열리면 이어서 적어 주세요.</p>
+        </div>
+
+        <div class="builder-preview-label">
+          <span>② 보낼 문자 (저절로 만들어집니다) · <span class="char-count" id="charCount">0/60자</span></span>
+          <span class="copy-toast" id="copyStatus"></span>
+        </div>
+        <textarea id="inquiryPreview" class="builder-textarea" readonly aria-label="자동으로 만들어진 문의 문구"></textarea>
+
+        <div class="builder-actions">
+          <a class="btn-primary span-2" id="smsSendBtn" href="sms:010-3002-4872?body=%EB%AF%B8%EB%8B%8802%EA%B5%B4%EC%82%AD%EA%B8%B0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%EC%9A%94%EC%B2%AD%3A%20%EB%AF%B8%EC%A0%95%0A%ED%98%84%EC%9E%A5%3A%20">💬 이 내용으로 문자 보내기</a>
+          <a class="btn-kakao" id="kakaoSendBtn" data-kakao target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4C6.8 4 2.6 7.2 2.6 11.2c0 2.5 1.7 4.7 4.2 6l-.8 3.1c-.1.4.3.7.6.5l3.8-2.5c.5.1 1 .1 1.6.1 5.2 0 9.4-3.2 9.4-7.2S17.2 4 12 4z"/></svg>이 내용 복사하고 카톡 열기</a>
+          <button type="button" class="btn-copy" onclick="copyInquiryText()">📋 문의 문구 복사하기</button>
+          <a class="btn-outline" href="tel:010-3002-4872">📞 바로 전화로 문의하기</a>
+        </div>
+        <p class="sms-hint">※ 버튼을 눌러도 문자 앱이 열리지 않으면 ‘문의 문구 복사하기’로 복사해서 010-3002-4872로 보내 주세요.</p>
+        <p class="sms-hint" data-kakao hidden>※ 카톡은 문의 글이 저절로 들어가지 않습니다. 버튼을 누르면 글이 복사되니, 열린 카톡 창에 붙여 넣어 보내 주세요. 현장 사진도 함께 보낼 수 있습니다.</p>
+      </div>
+
+      <div class="prep-card">
+        <h3>상담 전 알려 주시면 좋은 것 4가지</h3>
+        <p class="prep-desc">전화·문자로 아래 내용을 함께 알려 주시면 현장 상황을 더 정확히 확인할 수 있습니다.</p>
+        <ul class="prep-list">
+          <li><span class="prep-num">1</span><div><strong>위치</strong>산청읍·면 등 어느 지역의 어디인지</div></li>
+          <li><span class="prep-num">2</span><div><strong>원하는 작업</strong>마당 정리, 누수, 하수구 막힘 등 원하시는 일</div></li>
+          <li><span class="prep-num">3</span><div><strong>현장 상황·사진</strong>불편한 증상과 현장 사진이 있으면 함께</div></li>
+          <li><span class="prep-num">4</span><div><strong>원하는 시기</strong>희망하는 날짜나 시간대가 있으면 알려 주세요</div></li>
+        </ul>
+      </div>
+    </section>
+
+
+    <div class="holiday-divider xmas-only" aria-hidden="true">
+      <svg viewBox="0 0 440 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M0 13H128M312 13H440" stroke-opacity=".5"/>
+          <path d="M133 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
+          <path d="M298 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
+          <g transform="translate(220 13)">
+            <path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/>
+            <path d="M0-7l-2.1-2.1M0-7l2.1-2.1M0 7l-2.1 2.1M0 7l2.1 2.1M-6.1-3.5l-.7-2.7M-6.1-3.5l2.7-.7M6.1 3.5l.7 2.7M6.1 3.5l-2.7.7M-6.1 3.5l-2.7.7M-6.1 3.5l-.7 2.7M6.1-3.5l2.7-.7M6.1-3.5l.7-2.7" stroke-width="1.1"/>
+            <circle r="2.1" fill="currentColor" stroke="none"/>
+          </g>
+        </g>
+        <g class="divider-pine" fill="currentColor">
+          <path d="M176 18c-5-5.8-11.5-8-18-7.4 2.6 5.8 8.6 8.6 18 7.4z" opacity=".9"/>
+          <path d="M264 18c5-5.8 11.5-8 18-7.4-2.6 5.8-8.6 8.6-18 7.4z" opacity=".9"/>
+        </g>
+        <g class="divider-berry" fill="currentColor">
+          <circle cx="182.5" cy="19" r="2.2"/>
+          <circle cx="257.5" cy="19" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <section class="section" id="why">
+      <div class="section-head">
+        <div class="section-kicker">WHY MINI&amp;02</div>
+        <h2 class="section-title">믿고 맡기실 수 있는 3가지 이유</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <span class="trust-num">01 · 직영 장비</span>
+          <h3>장비 임대 거품 없는 합리적 시공</h3>
+          <p>굴착기·덤프·고압세척기·내시경을 직접 보유하고 있어 장비 대여 부담 없이 빠르게 출동합니다.</p>
+        </div>
+        <div class="trust-card">
+          <span class="trust-num">02 · 비파괴 진단</span>
+          <h3>무작정 깨지 않고 카메라로 먼저 확인</h3>
+          <p>배관내시경과 누수탐지 장비로 원인을 먼저 찾아 꼭 필요한 부분만 정밀하게 작업합니다.</p>
+        </div>
+        <div class="trust-card">
+          <span class="trust-num">03 · 원스톱 해결</span>
+          <h3>굴착부터 설비·전기·타일까지 한 번에</h3>
+          <p>여러 업체를 따로 부를 필요 없이 작은 수리부터 큰 공사까지 책임지고 이어서 시공합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="holiday-divider xmas-only" aria-hidden="true">
+      <svg viewBox="0 0 440 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+          <path d="M0 13H128M312 13H440" stroke-opacity=".5"/>
+          <path d="M133 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
+          <path d="M298 13l4.5-4.5 4.5 4.5-4.5 4.5z" fill="currentColor" fill-opacity=".65" stroke="none"/>
+          <g transform="translate(220 13)">
+            <path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5"/>
+            <path d="M0-7l-2.1-2.1M0-7l2.1-2.1M0 7l-2.1 2.1M0 7l2.1 2.1M-6.1-3.5l-.7-2.7M-6.1-3.5l2.7-.7M6.1 3.5l.7 2.7M6.1 3.5l-2.7.7M-6.1 3.5l-2.7.7M-6.1 3.5l-.7 2.7M6.1-3.5l2.7-.7M6.1-3.5l.7-2.7" stroke-width="1.1"/>
+            <circle r="2.1" fill="currentColor" stroke="none"/>
+          </g>
+        </g>
+        <g class="divider-pine" fill="currentColor">
+          <path d="M176 18c-5-5.8-11.5-8-18-7.4 2.6 5.8 8.6 8.6 18 7.4z" opacity=".9"/>
+          <path d="M264 18c5-5.8 11.5-8 18-7.4-2.6 5.8-8.6 8.6-18 7.4z" opacity=".9"/>
+        </g>
+        <g class="divider-berry" fill="currentColor">
+          <circle cx="182.5" cy="19" r="2.2"/>
+          <circle cx="257.5" cy="19" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+
     <section class="section" id="equipment">
       <div class="section-head">
         <div class="section-kicker">OUR EQUIPMENT</div>
@@ -2930,7 +3125,7 @@
       </div>
       <div class="equip-grid">
         <div class="equip-card">
-          <div class="equip-icon" role="img" aria-label="미니굴착기">🚜</div>
+          <div class="equip-icon" role="img" aria-label="미니굴착기"><svg viewBox="16 40 180 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="20" y="122" width="110" height="22" rx="11" fill="#64748b"/><rect x="30" y="92" width="84" height="30" rx="6" fill="#f59e0b"/><path d="M48 50h36l14 42H42l6-42z" fill="#fbbf24"/><path d="M54 57h24l9 26H50l4-26z" fill="#1e293b"/><path d="M112 96l36-46 28 24-10 38" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M166 112l24 8-8 22-22-10 6-20z" fill="#64748b"/></svg></div>
           <div class="equip-body">
             <h3>미니굴착기</h3>
             <span class="equip-spec">035 1대 · 020 2대 보유</span>
@@ -3002,22 +3197,22 @@
       </div>
       <div class="process-grid">
         <div class="process-step">
-          <span class="step-badge">STEP 01</span>
+          <span class="step-badge">1단계</span>
           <h3>전화·문자 상담</h3>
           <p>위치와 불편한 점, 원하시는 작업을 편하게 말씀해 주세요.</p>
         </div>
         <div class="process-step">
-          <span class="step-badge">STEP 02</span>
+          <span class="step-badge">2단계</span>
           <h3>현장 확인·견적</h3>
           <p>필요한 장비와 작업 범위를 확인해 투명하게 안내해 드립니다.</p>
         </div>
         <div class="process-step">
-          <span class="step-badge">STEP 03</span>
+          <span class="step-badge">3단계</span>
           <h3>장비 투입·시공</h3>
           <p>35년 이상의 노하우와 안전관리로 꼼꼼하게 시공합니다.</p>
         </div>
         <div class="process-step">
-          <span class="step-badge">STEP 04</span>
+          <span class="step-badge">4단계</span>
           <h3>완료·현장 정리</h3>
           <p>작동·통수·누수 여부를 확인하고 깨끗이 정리 후 마칩니다.</p>
         </div>
@@ -3263,14 +3458,14 @@
       <!-- [BIZ] 사업자등록번호는 확인 후 추가: 주석을 풀어 한 줄로 넣으면 됩니다. <div>사업자등록번호 878-01-00415</div> -->
       <div class="holiday-foot-greet xmas-only">
         <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M5.5 21.5c2.6-8.6 8.4-12.6 13.6-12.8-1 6.2-5 11-13.6 12.8z" fill="#3fae8a"/>
-          <path d="M26.5 21.5c-2.6-8.6-8.4-12.6-13.6-12.8 1 6.2 5 11 13.6 12.8z" fill="#2b8a72"/>
-          <path d="M16.8 10.2c1.6 3.4 2.3 6.7 1.9 10.2" stroke="#e8c680" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-          <circle cx="15.8" cy="21.4" r="2.3" fill="#c24156"/>
-          <circle cx="20.4" cy="19.8" r="2" fill="#a83246"/>
-          <circle cx="12.4" cy="20.2" r="1.9" fill="#d05a6d"/>
+          <path d="M15 18.5Q12.6 15.2 11.9 10.6 9 11.4 6.6 7.9 4.3 9.5 1.2 8.6 3.2 11.2 2.4 14.4 5.4 15.8 6.4 19.4 10.2 17.4 15 18.5Z" fill="#46b592"/>
+          <path d="M15 18.5Q12.6 15.2 11.9 10.6 9 11.4 6.6 7.9 4.3 9.5 1.2 8.6 3.2 11.2 2.4 14.4 5.4 15.8 6.4 19.4 10.2 17.4 15 18.5Z" transform="matrix(-1 0 0 1 32 0)" fill="#339a7a"/>
+          <path d="M13.4 17.4 4.6 11M18.6 17.4 27.4 11" stroke="#c9eadf" stroke-width="1" stroke-linecap="round" fill="none"/>
+          <circle cx="12.8" cy="22" r="3" fill="#cf5a6c"/>
+          <circle cx="19.2" cy="22" r="3" fill="#cf5a6c"/>
+          <circle cx="16" cy="17.4" r="3.1" fill="#e27786"/>
         </svg>
-        <span>따뜻하고 평안한 연말 보내세요 · 새해에도 안전하게 모시겠습니다</span>
+        <span>따뜻하고 평안한 연말 보내세요.<br>새해에도 안전하고 꼼꼼하게 시공해 드리겠습니다.</span>
       </div>
     </div>
   </footer>
@@ -3504,6 +3699,33 @@
     })();
   </script>
 
+  <!-- [BAR] 첫 화면의 큰 전화 버튼이 보이는 동안에는 아래쪽 줄을 숨깁니다(같은 버튼이 두 번 보이지 않게).
+       스크립트가 안 되는 환경에서는 아래쪽 줄이 늘 보입니다. -->
+  <script>
+    (function () {
+      var bar = document.querySelector('.bottom-bar');
+      var call = document.querySelector('.hero-cta .btn-primary');
+      if (!bar || !call) return;
+
+      // 글씨를 크게 쓰는 휴대폰: 번호가 잘리면 번호를 빼고 버튼을 넓힘
+      function fitBar() {
+        var info = bar.querySelector('.bottom-info');
+        var num = bar.querySelector('.bottom-num');
+        bar.classList.remove('is-tight');
+        if (num.scrollWidth > info.clientWidth + 1) bar.classList.add('is-tight');
+      }
+      fitBar();
+      window.addEventListener('load', fitBar);
+      window.addEventListener('resize', fitBar);
+
+      if (!window.IntersectionObserver) return;
+      new IntersectionObserver(function (list) {
+        bar.classList.toggle('is-away', list[list.length - 1].intersectionRatio >= 0.6);
+        requestAnimationFrame(function () { bar.classList.add('is-ready'); });
+      }, { threshold: [0, 0.6, 1] }).observe(call);
+    })();
+  </script>
+
   <!-- [VIDEO START] 영상 시작 버튼
        - 브라우저 기본 재생 단추와 로딩 고리가 대표 얼굴 위에 겹쳐서, 처음에는 숨기고 아래쪽 버튼으로 시작합니다.
        - 재생이 시작되면 원래 조작 줄(멈춤·소리·전체 화면)이 나옵니다.
@@ -3693,10 +3915,35 @@
 
       buildGarland();
       var resizeTimer = null;
+      var wasWide = window.innerWidth >= 640;
       window.addEventListener('resize', function () {
+        // 전구 자리는 %라서 640px을 넘나들 때만 다시 만듭니다(주소줄이 숨을 때 깜빡이지 않게)
+        if ((window.innerWidth >= 640) === wasWide) return;
+        wasWide = !wasWide;
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(buildGarland, 200);
       });
+
+      // 1-1) 좁은 화면의 첫 화면에서는 캐롤 단추를 인사 배지 오른쪽 빈자리에 둡니다(전화·문자 단추를 가리지 않게).
+      var carolBtn = document.getElementById('holidayMusicToggle');
+      var badge = hero.querySelector('.holiday-badge');
+      if (carolBtn && badge && window.IntersectionObserver) {
+        var badgeSeen = false;
+        var placeCarol = function () {
+          var up = badgeSeen && window.innerWidth < 640;
+          carolBtn.classList.toggle('at-badge', up);
+          carolBtn.style.top = up ? Math.round(badge.getBoundingClientRect().top + window.pageYOffset - 4) + 'px' : '';
+          // 글씨를 크게 쓰는 휴대폰: 인사 배지가 단추 앞에서 두 줄로 접힘
+          badge.style.maxWidth = up ? Math.max(110, Math.floor(carolBtn.getBoundingClientRect().left - badge.getBoundingClientRect().left - 8)) + 'px' : '';
+        };
+        new IntersectionObserver(function (list) {
+          badgeSeen = list[list.length - 1].isIntersecting;
+          placeCarol();
+        }).observe(badge);
+        window.addEventListener('resize', placeCarol);
+        window.addEventListener('load', placeCarol);
+        if (window.ResizeObserver) new ResizeObserver(placeCarol).observe(carolBtn);
+      }
 
       // 2) 눈 내림: 멀리 작고 흐린 눈 + 가까이 크고 또렷한 눈 (히어로 안에서만)
       var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
