@@ -2895,15 +2895,24 @@
   <!-- [VIDEO START] 영상 시작 버튼
        - 브라우저 기본 재생 단추와 로딩 고리가 대표 얼굴 위에 겹쳐서, 처음에는 숨기고 아래쪽 버튼으로 시작합니다.
        - 재생이 시작되면 원래 조작 줄(멈춤·소리·전체 화면)이 나옵니다.
+       - 신호가 느려 영상이 끊기면 보던 자리에서 가벼운 영상(LITE_SRC)으로 바꿔 이어서 틉니다.
+         데이터 절약 모드이면 처음부터 가벼운 영상을 씁니다. 가벼운 영상을 못 불러오면 원래 영상으로 돌아갑니다.
        - 스크립트가 안 되는 환경에서는 원래 조작 줄이 그대로 보입니다. -->
   <script>
     (function () {
+      var LITE_SRC = 'media/promo-web-lite.mp4?v=20261222';
       var frame = document.getElementById('videoFrame');
       var start = document.getElementById('videoStart');
       var video = frame && frame.querySelector('.promo-video');
       if (!frame || !start || !video) return;
       var label = start.textContent;
       var timer = null;
+      var slowTimer = null;
+      var played = false;
+      var lite = false;
+      var switching = false;
+      var resumeAt = 0;
+      var keepPlaying = false;
 
       function showControls() {
         clearTimeout(timer);
@@ -2920,17 +2929,91 @@
         start.classList.add('is-loading');
         start.textContent = '불러오는 중…';
         timer = setTimeout(showControls, 8000);
+        playVideo();
+      }
+
+      function playVideo() {
         var result = video.play();
         if (result && typeof result.catch === 'function') {
-          result.catch(showControls);
+          // 영상을 바꾸느라 취소된 재생은 실패로 보지 않습니다.
+          result.catch(function () {
+            if (!switching) showControls();
+          });
         }
+      }
+
+      // 바꾸는 동안 표지 그림이 번쩍 나오지 않게, 보던 화면을 잠시 표지로 씁니다.
+      function holdFrame() {
+        if (!played || video.readyState < 2) return;
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = 540;
+          canvas.height = 960;
+          canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+          video.poster = canvas.toDataURL('image/jpeg', 0.8);
+        } catch (err) {}
+      }
+
+      // 보던 자리 그대로 다른 영상으로 바꿉니다. 주소가 없으면 원래 영상으로 돌아갑니다.
+      function swap(src) {
+        // 바꾸다가 실패해 한 번 더 바꿀 때도 처음 자리와 재생 상태를 그대로 씁니다.
+        if (!switching) {
+          resumeAt = video.currentTime;
+          keepPlaying = !video.paused;
+        }
+        switching = true;
+        holdFrame();
+        if (src) {
+          video.src = src;
+        } else {
+          video.removeAttribute('src');
+        }
+        video.load();
+        if (keepPlaying) playVideo();
+      }
+
+      function useLite() {
+        clearTimeout(slowTimer);
+        if (lite) return;
+        lite = true;
+        swap(LITE_SRC);
       }
 
       video.controls = false;
       start.hidden = false;
       frame.addEventListener('click', begin);
-      video.addEventListener('playing', showControls);
-      video.addEventListener('error', showControls);
+
+      video.addEventListener('loadedmetadata', function () {
+        if (!switching) return;
+        switching = false;
+        if (resumeAt > 0.3) video.currentTime = resumeAt;
+      });
+      video.addEventListener('waiting', function () {
+        if (lite) return;
+        clearTimeout(slowTimer);
+        // 기다려 주는 시간: 처음 3초, 자리를 옮겼을 때 4초, 보는 중 0.5초
+        var patience = !played ? 3000 : video.seeking ? 4000 : 500;
+        slowTimer = setTimeout(useLite, patience);
+      });
+      ['playing', 'pause', 'ended'].forEach(function (type) {
+        video.addEventListener(type, function () {
+          clearTimeout(slowTimer);
+        });
+      });
+      video.addEventListener('playing', function () {
+        played = true;
+        showControls();
+      });
+      video.addEventListener('error', function () {
+        if (lite && switching) {
+          swap('');
+        } else {
+          showControls();
+        }
+      });
+
+      var net = navigator.connection;
+      if (net && (net.saveData || /2g|3g/.test(net.effectiveType || ''))) useLite();
     })();
   </script>
 
