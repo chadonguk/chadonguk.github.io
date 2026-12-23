@@ -4233,11 +4233,12 @@
       });
     })();
   </script>
-  <!-- [CHAR 2026-12-23] 움직이는 장비 캐릭터
-       - 첫 화면: 전화·문자 버튼 옆 굴착기가 조금씩 움직이고, 버튼을 누르면 팔을 뻗어 바가지로 누른 자리를 콕 찍습니다.
-       - 다른 버튼: 작은 굴착기가 옆에서 나와 콕 찍고 들어갑니다. 전화·문자 연결은 기다리게 하지 않습니다.
-       - PC에서는 커서를 버튼에 올려도 찍습니다. 휴대폰에는 커서가 없어서 누를 때만 찍습니다.
+  <!-- [CHAR 2026-12-23] 움직이는 장비 캐릭터 + 크리스마스 폭죽
+       - 첫 화면: 전화·문자 버튼 옆 빨간 굴착기가 조금씩 움직입니다(대기 움직임만). 맨 위 전화·문자 버튼(.hero-cta)은 폭죽 없이 바로 연결됩니다.
+       - 나머지 버튼·장비 카드: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 사방으로 터지고 0.7~1.0초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
+       - 누르다 말거나 화면을 밀었을 때는 터지지 않습니다. 전화·문자 연결은 기다리게 하지 않습니다.
        - 보유 장비: 그림 문자 대신 캐릭터가 들썩입니다.
+       - 연말 장식이 끝나는 HOLIDAY_END(2027-01-01) 뒤에는 폭죽이 터지지 않습니다.
        - 되돌리려면 [CHAR]부터 [/CHAR]까지 이 덩어리만 지우면 됩니다. 다른 곳은 고치지 않았습니다.
        - 휴대폰에서 "동작 줄이기"를 켠 손님에게는 움직이지 않습니다. -->
   <style id="charStyle">
@@ -4287,10 +4288,15 @@
       .xc-cta { position: absolute; right: -9px; bottom: -7px; width: var(--xc-w, 204px); z-index: 2; }
     }
 
-    /* 다른 버튼: 옆에서 나오는 작은 굴착기 */
-    .xc-mini { position: fixed; left: 0; top: 0; width: 150px; z-index: 95; opacity: 0; }
-    .xc-kok { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; opacity: 0; padding: 2px 9px 3px; border-radius: 999px; font-size: 15px; font-weight: 900; line-height: 1.3; color: #7a1420; background: #ffe08a; border: 2px solid #ffffff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); white-space: nowrap; }
-    .xc-ring { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 94; pointer-events: none; opacity: 0; border-radius: 50%; border: 3px solid #ffd45e; }
+    /* 크리스마스 폭죽: 버튼을 누른 자리에서 색종이·별·눈꽃이 사방으로 터짐 */
+    .xb-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 97; overflow: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
+    .xb-burst { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+    .xb-p { position: absolute; display: block; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+    .xb-flash { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 244, 200, 0.95) 0%, rgba(244, 196, 48, 0.5) 36%, rgba(244, 196, 48, 0) 70%); }
+    .xb-dot { border-radius: 50%; }
+    .xb-ribbon { border-radius: 2px; box-shadow: 0 0 3px rgba(0, 0, 0, 0.14); }
+    .xb-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+    .xb-snow { clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%); filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.8)); }
 
     /* 보유 장비 캐릭터 */
     .equip-icon.eq-char { width: 92px; height: 78px; background: none; border: 0; border-radius: 0; align-self: center; }
@@ -4310,7 +4316,7 @@
     .eq-char.is-live.eq-camera img { animation: eqLook 3.2s ease-in-out infinite; }
     .eq-char.is-live.eq-scoop img { animation: eqDig 2.2s ease-in-out infinite; transform-origin: 62% 12%; }
     .eq-char.is-hop img { animation: eqHop 0.52s ease-out 1; }
-    @media (prefers-reduced-motion: reduce) { .xc *, .eq-char img { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .xc *, .eq-char img { animation: none !important; } .xb-layer { display: none !important; } }
   </style>
   <script>
     (function () {
@@ -4319,8 +4325,6 @@
       // 오래된 브라우저에서는 아무것도 바꾸지 않고 원래 화면을 그대로 보여 줌
       if (!Element.prototype.animate || !window.IntersectionObserver || !window.CSS || !CSS.supports || !CSS.supports('aspect-ratio', '1 / 1')) return;
       var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var BASE = { boom: 6, stick: -5, bucket: 0 }; // 쉬는 자세(도)
-      var TIP = [190, 652]; // 바가지에서 버튼에 닿는 자리(그림 픽셀)
 
       function add(tag, cls, parent) {
         var e = document.createElement(tag);
@@ -4359,70 +4363,6 @@
           if (m === 11 || m < 2) { var b = add('img', 'xc-breath', x.inn); b.src = IMG.breath; b.alt = ''; } // 겨울에만 입김
         }
         return x;
-      }
-
-      // 누른 자리에 바가지가 닿는 팔 각도 구하기
-      function solve(tx, ty, bucket) {
-        var B = PIV.boom, E = PIV.stick, K = PIV.bucket, r = Math.PI / 180, c = Math.cos(bucket * r), s = Math.sin(bucket * r);
-        var ux = E[0] - B[0], uy = E[1] - B[1], px = TIP[0] - K[0], py = TIP[1] - K[1];
-        var wx = K[0] - E[0] + c * px - s * py, wy = K[1] - E[1] + s * px + c * py;
-        var L1 = Math.sqrt(ux * ux + uy * uy), L2 = Math.sqrt(wx * wx + wy * wy), dx = tx - B[0], dy = ty - B[1], D = Math.sqrt(dx * dx + dy * dy) || 1;
-        var max = (L1 + L2) * 0.97, min = Math.abs(L1 - L2) + 160, move = 0;
-        if (D > max) { move = dx * (1 - max / D); D = max; } else if (D < min) { D = min; }
-        var th1 = Math.atan2(dy, dx) + Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + D * D - L2 * L2) / (2 * L1 * D))));
-        var boom = th1 - Math.atan2(uy, ux), ex = L1 * Math.cos(th1), ey = L1 * Math.sin(th1), k = D / (Math.sqrt(dx * dx + dy * dy) || 1);
-        var stick = Math.atan2(dy * k - ey, dx * k - ex) - Math.atan2(wy, wx) - boom;
-        function norm(a) { a = a / r % 360; return a > 180 ? a - 360 : a < -180 ? a + 360 : a; }
-        return { boom: norm(boom), stick: norm(stick), bucket: bucket, move: move };
-      }
-      function angle(e) {
-        var m = getComputedStyle(e).transform.match(/matrix\(([^)]+)\)/);
-        if (!m) return 0;
-        var v = m[1].split(',');
-        return Math.atan2(+v[1], +v[0]) * 180 / Math.PI;
-      }
-      function stop(x) {
-        (x.runs || []).forEach(function (a) { a.cancel(); });
-        x.runs = [];
-        ['boom', 'stick', 'bucket'].forEach(function (n) { x[n].style.animation = ''; });
-      }
-      // 자세 목록을 시간에 맞춰 이어서 움직임: [[시각, 자세, 빠르기], ...]
-      function play(x, steps, total, hold) {
-        var now = { boom: angle(x.boom), stick: angle(x.stick), bucket: angle(x.bucket) };
-        stop(x);
-        ['boom', 'stick', 'bucket'].forEach(function (n) {
-          x[n].style.animation = 'none';
-          var fr = [{ transform: 'rotate(' + now[n] + 'deg)', offset: 0, easing: 'ease-out' }];
-          steps.forEach(function (s) { fr.push({ transform: 'rotate(' + s[1][n] + 'deg)', offset: s[0] / total, easing: s[2] || 'ease-in-out' }); });
-          x.runs.push(x[n].animate(fr, { duration: total, fill: 'forwards' }));
-        });
-        if (!hold) x.runs[0].onfinish = function () { stop(x); };
-      }
-      function aim(x, px, py) { // 화면 좌표 → 그림 좌표
-        var b = x.box.getBoundingClientRect(), k = b.width / F[0], tx = (px - b.left) / k;
-        return { x: x.flip ? F[0] - tx : tx, y: (py - b.top) / k, k: k };
-      }
-      function lift(x, px, py) {
-        var t = aim(x, px, py), up = solve(t.x + 12, t.y - 150, 8);
-        play(x, [[130, up, 'ease-out']], 130, true);
-      }
-      function strike(x, px, py, target, quiet) {
-        var t = aim(x, px, py), hit = solve(t.x, t.y, -20), up = solve(t.x + 10, t.y - 95, 6);
-        play(x, [[85, hit, 'linear'], [175, hit, 'ease-out'], [300, up, 'ease-in-out'], [640, BASE]], 640, false);
-        if (hit.move) x.runs.push(x.box.animate([{ translate: '0 0' }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.13 }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.3 }, { translate: '0 0' }], { duration: 640, easing: 'ease-out' }));
-        setTimeout(function () { kok(px, py, target, quiet); }, 80);
-      }
-
-      // 콕! 글자, 동그라미, 버튼이 눌리는 느낌
-      var word = add('span', 'xc-kok'), ring = add('span', 'xc-ring');
-      word.textContent = '콕!';
-      word.setAttribute('aria-hidden', 'true');
-      ring.setAttribute('aria-hidden', 'true');
-      function kok(px, py, target, quiet) {
-        var y = py < 70 ? py + 26 : py - 46, x = Math.max(8, Math.min(window.innerWidth - 60, px - 24));
-        if (!quiet) word.animate([{ opacity: 0, transform: 'translate(' + x + 'px,' + (y + 12) + 'px) scale(.3)' }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1.25) rotate(-8deg)', offset: 0.22 }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(-5deg)', offset: 0.7 }, { opacity: 0, transform: 'translate(' + x + 'px,' + (y - 8) + 'px) scale(.95) rotate(-5deg)' }], { duration: 560, easing: 'ease-out' });
-        ring.animate([{ opacity: 1, transform: 'translate(' + px + 'px,' + py + 'px) scale(.2)' }, { opacity: 0, transform: 'translate(' + px + 'px,' + py + 'px) scale(1.7)' }], { duration: 420, easing: 'ease-out' });
-        if (target) target.animate([{ scale: '1' }, { scale: '0.955', offset: 0.25 }, { scale: '1.015', offset: 0.62 }, { scale: '1' }], { duration: 300, easing: 'ease-out' });
       }
 
       var show = new IntersectionObserver(function (list) {
@@ -4491,89 +4431,91 @@
       });
       if (calm) return;
 
-      // 버튼 누르기
-      document.body.appendChild(ring);
-      document.body.appendChild(word);
-      var mini = null, now = null, giveUp = 0, turn = 0;
-      function useHome(b) { return home && cta.contains(b) && home.box.offsetWidth > 0 && !b.hasAttribute('data-kakao'); }
-      function enter(px, py) {
-        if (!mini) { mini = build('xc-mini', false); document.body.appendChild(mini.box); }
-        var x = mini, w = window.innerWidth >= 680 ? 176 : 150, k = w / F[0], h = w * F[1] / F[0];
-        x.box.style.width = w + 'px';
-        x.flip = px + w * 0.8 > window.innerWidth && px > window.innerWidth / 2;
-        var left = x.flip ? px - (F[0] - TIP[0]) * k : px - TIP[0] * k, up = Math.max(6, Math.min(window.innerHeight - h - 4, py - TIP[1] * k - 2));
-        x.box.style.left = left + 'px';
-        x.box.style.top = up + 'px';
-        x.box.style.transform = x.flip ? 'scaleX(-1)' : '';
-        if (x.fade) x.fade.cancel();
-        x.fade = x.box.animate([{ opacity: 0, translate: (x.flip ? -34 : 34) + 'px 10px' }, { opacity: 1, translate: '0 0' }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
-        return x;
-      }
-      function leave(wait) {
-        if (!mini || !mini.fade) return;
-        mini.fade = mini.box.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: (mini.flip ? -30 : 30) + 'px 8px' }], { duration: 190, delay: wait, easing: 'ease-in', fill: 'both' });
-        mini.fade.onfinish = function () { stop(mini); };
-      }
-      function button(e) {
-        var b = e.target.closest && e.target.closest('a[href], button');
-        return b && !b.closest('.photo-modal, .work-zoom') ? b : null;
-      }
-      document.addEventListener('pointerdown', function (e) {
-        var b = button(e);
-        if (!b || e.button > 0) return;
-        turn++;
-        now = { b: b, x: e.clientX, y: e.clientY, home: useHome(b) };
-        now.who = now.home ? home : enter(now.x, now.y);
-        lift(now.who, now.x, now.y);
-        clearTimeout(giveUp);
-        giveUp = setTimeout(cancel, 900);
-      }, { passive: true });
-      function cancel() { // 누르다 말거나 화면을 밀었을 때
-        clearTimeout(giveUp);
-        if (!now) return;
-        if (now.home) play(home, [[220, BASE]], 220, false); else leave(0);
-        now = null;
-      }
-      document.addEventListener('pointercancel', cancel, { passive: true });
-      document.addEventListener('click', function (e) {
-        var b = button(e);
-        if (!b) { cancel(); return; }
-        clearTimeout(giveUp);
-        var n = now && now.b === b ? now : null;
-        now = null;
-        if (!n) { // 자판으로 눌렀을 때
-          var r = b.getBoundingClientRect();
-          n = { b: b, x: r.left + r.width * 0.5, y: r.top + r.height * 0.55, home: useHome(b) };
-          n.who = n.home ? home : enter(n.x, n.y);
-        }
-        turn++;
-        strike(n.who, n.x, n.y, b);
-        if (!n.home) leave(430);
-      }, true);
+      // 크리스마스 폭죽: 누른 자리에서 색종이·별·눈꽃이 사방으로 터지고 0.7~1.0초 뒤 사라짐
+      var XMAS = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166', '#FFFFFF'];
+      var XMAS_RIBBON = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166'];
+      var burstLayer = null;
+      function xmasBurst(px, py) {
+        if (document.documentElement.classList.contains('holiday-over')) return; // 연말 장식이 끝나면 터지지 않음
+        if (!burstLayer) { burstLayer = add('div', 'xb-layer'); burstLayer.setAttribute('aria-hidden', 'true'); document.body.appendChild(burstLayer); }
+        var box = add('span', 'xb-burst', burstLayer);
+        box.style.left = px + 'px';
+        box.style.top = py + 'px';
+        var small = window.innerWidth < 680;
+        var fs = small ? 78 : 98, flash = add('span', 'xb-flash', box);
+        flash.style.width = fs + 'px'; flash.style.height = fs + 'px';
+        var fa = flash.animate([
+          { transform: 'translate(-50%, -50%) scale(0.25)', opacity: 0.9 },
+          { transform: 'translate(-50%, -50%) scale(1.45)', opacity: 0 }
+        ], { duration: 400, easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)' });
+        fa.onfinish = function () { if (flash.parentNode) flash.parentNode.removeChild(flash); };
 
-      // 마우스를 쓰는 PC: 커서를 버튼에 올리면 버튼 오른쪽 끝을 살짝 콕 찍음(글자는 "콕!" 없이)
-      if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        var over = null, wait = 0, scrolled = 0;
-        window.addEventListener('scroll', function () { scrolled = Date.now(); clearTimeout(wait); }, { passive: true });
-        document.addEventListener('pointerover', function (e) {
-          if (e.pointerType !== 'mouse') return;
-          var b = button(e);
-          if (b === over) return;
-          over = b;
-          clearTimeout(wait);
-          if (!b || now || Date.now() - scrolled < 300) return; // 화면이 움직여서 커서 밑에 온 버튼은 찍지 않음
-          wait = setTimeout(function () {
-            var r = b.getBoundingClientRect(), px = r.left + r.width * (r.width > 130 ? 0.86 : 0.74), py = r.top + r.height * 0.5, mine = ++turn;
-            var who = useHome(b) ? home : enter(px, py);
-            lift(who, px, py);
-            setTimeout(function () {
-              if (turn !== mine) return; // 그 사이에 눌렀으면 누른 쪽이 먼저
-              strike(who, px, py, b, true);
-              if (who !== home) leave(400);
-            }, 130);
-          }, 70);
-        }, { passive: true });
+        var n = small ? 26 : 32, left = n;
+        function settled() { if (--left === 0 && box.parentNode) box.parentNode.removeChild(box); }
+        for (var i = 0; i < n; i++) {
+          var kind = i < 8 ? 'dot' : i < 16 ? 'ribbon' : i < 22 ? 'star' : 'snow';
+          var p = add('span', 'xb-p xb-' + kind, box), w, h, col;
+          if (kind === 'dot') { // 작은 원형 스파클
+            w = h = (small ? 6 : 7) + Math.random() * 4; col = XMAS[i % 6];
+          } else if (kind === 'ribbon') { // 리본·색종이 조각
+            w = 5 + Math.random() * 3; h = 11 + Math.random() * 6; col = XMAS_RIBBON[(i * 5 + 1) % XMAS_RIBBON.length];
+            p.style.borderRadius = Math.random() < 0.5 ? '2px' : '50% 2px';
+          } else if (kind === 'star') { // 작은 별
+            w = h = (small ? 11 : 13) + Math.random() * 4; col = i % 2 ? '#FFD166' : '#F4C430';
+            if (i === 22) col = '#FFFFFF';
+          } else { // 눈꽃(반짝이)
+            w = h = (small ? 9 : 11) + Math.random() * 4; col = '#FFFFFF';
+          }
+          p.style.width = w + 'px'; p.style.height = h + 'px';
+          p.style.left = (-w / 2) + 'px'; p.style.top = (-h / 2) + 'px'; // .xb-burst가 누른 자리에 있으므로 그 기준으로 가운데 정렬
+          p.style.background = col;
+
+          var ang = Math.PI * 2 * i / n + (Math.random() - 0.5) * 0.45; // 사방으로 고르게
+          var reach = (small ? 54 : 68) + Math.random() * (small ? 62 : 74);
+          var lift = -6 - Math.random() * 14; // 가운데가 살짝 떠오름
+          var drop = 14 + Math.random() * 20; // 끝에서 살짝 내려앉음
+          var dx = Math.cos(ang) * reach, dy = Math.sin(ang) * reach * 0.94;
+          var spin = (Math.random() < 0.5 ? -1 : 1) * (140 + Math.random() * 380);
+          var dur = 680 + Math.random() * 300; // 0.68~0.98초
+          var a = p.animate([
+            { transform: 'translate(0px, 0px) rotate(0deg) scale(0.3)', opacity: 0, easing: 'cubic-bezier(0.14, 0.86, 0.3, 1)' },
+            { transform: 'translate(' + (dx * 0.3).toFixed(1) + 'px,' + (dy * 0.3 + lift * 0.5).toFixed(1) + 'px) rotate(' + (spin * 0.22).toFixed(0) + 'deg) scale(1.2)', opacity: 1, offset: 0.18, easing: 'ease-out' },
+            { transform: 'translate(' + (dx * 0.92).toFixed(1) + 'px,' + (dy * 0.92 + lift).toFixed(1) + 'px) rotate(' + (spin * 0.8).toFixed(0) + 'deg) scale(1)', opacity: 1, offset: 0.64, easing: 'ease-in' },
+            { transform: 'translate(' + (dx * 1.02).toFixed(1) + 'px,' + (dy + drop).toFixed(1) + 'px) rotate(' + spin.toFixed(0) + 'deg) scale(0.72)', opacity: 0, offset: 1 }
+          ], { duration: dur, easing: 'linear', fill: 'forwards' });
+          (function (el, an) { an.onfinish = function () { if (el.parentNode) el.parentNode.removeChild(el); settled(); }; })(p, a);
+        }
       }
+
+      // 폭죽이 터질 곳: 맨 위 전화·문자 버튼(.hero-cta)은 빼고 나머지 버튼·장비 카드
+      function burstTarget(e) {
+        var b = e.target.closest && e.target.closest('a[href], button, .equip-card');
+        return b && !b.closest('.hero-cta, .photo-modal, .work-zoom') ? b : null;
+      }
+      var press = null;
+      document.addEventListener('pointerdown', function (e) {
+        var b = burstTarget(e);
+        press = b && e.button <= 0 ? { b: b, id: e.pointerId, x: e.clientX, y: e.clientY, live: true } : null;
+      }, { passive: true });
+      document.addEventListener('pointermove', function (e) { // 화면을 밀거나 스크롤하면 터지지 않음
+        if (press && e.pointerId === press.id && Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) > 10) press.live = false;
+      }, { passive: true });
+      document.addEventListener('pointercancel', function (e) {
+        if (press && e.pointerId === press.id) press.live = false;
+      }, { passive: true });
+      document.addEventListener('click', function (e) {
+        var b = burstTarget(e), p = press;
+        press = null;
+        if (!b) return;
+        if (p && p.b === b && !p.live) return; // 누르다 말았거나 밀어서 넘긴 경우
+        var x, y;
+        if (p && p.b === b) { x = p.x; y = p.y; }
+        else if (e.detail === 0 || (!e.clientX && !e.clientY)) { // 자판으로 눌렀을 때
+          var r = b.getBoundingClientRect();
+          x = r.left + r.width * 0.5; y = r.top + r.height * 0.5;
+        } else { x = e.clientX; y = e.clientY; }
+        xmasBurst(x, y);
+      }, true);
     })();
   </script>
   <!-- [/CHAR] -->
