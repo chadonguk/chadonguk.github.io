@@ -681,7 +681,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 10px;
     }
 
     .service-group li {
@@ -3249,26 +3249,26 @@
       <div class="section-head">
         <div class="section-kicker">WORK SCOPE</div>
         <h2 class="section-title">시공 가능 분야 안내</h2>
-        <p class="section-desc">아래 <strong>이거 해 주세요</strong> 버튼을 누르면, 그 항목이 적힌 문자로 바로 이어집니다.</p>
+        <p class="section-desc">맡기실 수 있는 일을 한눈에 모았습니다. 궁금하신 일은 전화나 문자로 편하게 물어봐 주세요.</p>
       </div>
       <div class="service-panel">
         <div class="service-cols">
           <div class="service-group">
             <h4>굴착 · 토목 · 조경</h4>
             <ul>
-              <li><span>건축공사 · 토목공사</span><a class="mini-sms" data-sms-work="건축·토목" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>조경 · 마당 정리 · 터파기</span><a class="mini-sms" data-sms-work="마당 정리·터파기" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>수로관 · 배수로 공사</span><a class="mini-sms" data-sms-work="수로관·배수로" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>흙·자재 운반 (덤프 직영)</span><a class="mini-sms" data-sms-work="흙·자재 운반" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>건축공사 · 토목공사</span></li>
+              <li><span>조경 · 마당 정리 · 터파기</span></li>
+              <li><span>수로관 · 배수로 공사</span></li>
+              <li><span>흙·자재 운반 (덤프 직영)</span></li>
             </ul>
           </div>
           <div class="service-group">
             <h4>배관 · 설비 · 전기 · 타일</h4>
             <ul>
-              <li><span>급배수 설비 · 보일러 설비</span><a class="mini-sms" data-sms-work="보일러·수도 수리" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>누수 탐지 · 배관내시경 진단</span><a class="mini-sms" data-sms-work="누수 탐지" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>대형 고압세척 · 하수구 뚫기</span><a class="mini-sms" data-sms-work="하수구 막힘" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
-              <li><span>전기 공사 · 타일(협력 시공)</span><a class="mini-sms" data-sms-work="전기·타일" href="sms:010-3002-4872">💬 이거 해 주세요</a></li>
+              <li><span>급배수 설비 · 보일러 설비</span></li>
+              <li><span>누수 탐지 · 배관내시경 진단</span></li>
+              <li><span>대형 고압세척 · 하수구 뚫기</span></li>
+              <li><span>전기 공사 · 타일(협력 시공)</span></li>
             </ul>
           </div>
         </div>
@@ -4235,7 +4235,7 @@
   </script>
   <!-- [CHAR 2026-12-23] 움직이는 장비 캐릭터 + 크리스마스 폭죽
        - 첫 화면: 전화·문자 버튼 옆 빨간 굴착기가 조금씩 움직이고, 맨 위 전화·문자 버튼(.hero-cta)을 누르면 바가지로 누른 자리를 콕 찍습니다. PC에서는 커서를 올려도 찍습니다. 이 버튼들에는 폭죽이 없습니다.
-       - 나머지 버튼·장비 카드·사진 확대·사진 모달 단추: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 작고 귀엽게 터지고 0.9~1.16초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
+       - 전화·문자 문의 단추와 장비 카드만: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 작고 귀엽게 터지고 0.9~1.16초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
        - 손가락을 누르는 순간부터 미리 터뜨려 문자·전화 앱이 열리기 전에 보이게 합니다. 누르다 말거나 화면을 밀었을 때는 터지지 않습니다. 전화·문자 연결은 기다리게 하지 않습니다.
        - 첫 터치부터 바로 터지도록 폭죽 레이어와 누르기 감지를 미리 준비해 두고, 첫 프레임부터 보이게 합니다.
        - 보유 장비: 그림 문자 대신 캐릭터가 들썩입니다.
@@ -4661,9 +4661,9 @@
         }
       }
 
-      // 폭죽이 터질 곳: 맨 위 전화·문자 버튼(.hero-cta)만 빼고 나머지 버튼·장비 카드·사진 확대·사진 모달 단추
+      // 폭죽이 터질 곳: 전화·문자 문의 단추와 장비 카드만. 맨 위 전화·문자 버튼(.hero-cta)은 콕 찍기라서 뺌
       function burstTarget(e) {
-        var b = e.target.closest && e.target.closest('a[href], button, .equip-card');
+        var b = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="sms:"], .btn-copy, .equip-card');
         return b && !b.closest('.hero-cta') ? b : null;
       }
       var press = null;
@@ -4681,7 +4681,7 @@
         if (!press) return;
         var p = press;
         // 손가락을 거의 안 움직인 채 누르고 있으면 미리 터뜨려, 문자·전화 앱이 열리기 전에 폭죽이 보이게 함(스크롤은 움직임이 생겨 먼저 걸러짐)
-        p.timer = setTimeout(function () { if (press === p && p.live && !p.fired && p.move <= 6) firePress(p); }, 70);
+        if (b.matches('a[href^="tel:"], a[href^="sms:"]')) p.timer = setTimeout(function () { if (press === p && p.live && !p.fired && p.move <= 6) firePress(p); }, 70);
       }, { capture: true, passive: true }); // 캡처 단계에서 먼저 받아 첫 터치를 놓치지 않음
       document.addEventListener('pointermove', function (e) { // 화면을 밀거나 스크롤하면 터지지 않음(엄지가 조금 흔들리는 탭은 살림)
         if (press && e.pointerId === press.id && press.live) {
@@ -4707,7 +4707,7 @@
         var b = burstTarget(e), p = press;
         press = null;
         if (!b) return;
-        if (p && Date.now() - p.ts > 1500) p = null; // 오래된 누름 흔적은 무시(자판 클릭 등)
+        if (p && !p.fired && Date.now() - p.ts > 1500) p = null; // 오래된 누름 흔적은 무시(자판 클릭 등)
         if (p && p.b === b) {
           if (!p.live) return; // 누르다 말았거나 밀어서 넘긴 경우
           if (p.fired) return; // 누르는 중이거나 손을 뗄 때 이미 터짐(두 번 터지지 않음)
