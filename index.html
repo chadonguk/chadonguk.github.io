@@ -4416,13 +4416,18 @@
       }
       function lift(x, px, py) {
         var t = aim(x, px, py), up = solve(t.x + 12, t.y - 150, 8);
-        play(x, [[130, up, 'ease-out']], 130, true);
+        play(x, [[240, up, 'cubic-bezier(0.22, 1, 0.36, 1)']], 240, true);
       }
       function strike(x, px, py, target, quiet) {
         var t = aim(x, px, py), hit = solve(t.x, t.y, -20), up = solve(t.x + 10, t.y - 95, 6);
-        play(x, [[85, hit, 'linear'], [175, hit, 'ease-out'], [300, up, 'ease-in-out'], [640, BASE]], 640, false);
-        if (hit.move) x.runs.push(x.box.animate([{ translate: '0 0' }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.13 }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.3 }, { translate: '0 0' }], { duration: 640, easing: 'ease-out' }));
-        setTimeout(function () { kok(px, py, target, quiet); }, 80);
+        play(x, [
+          [155, hit, 'cubic-bezier(0.32, 0, 0.67, 0.25)'],
+          [295, hit, 'ease-out'],
+          [510, up, 'cubic-bezier(0.22, 1, 0.36, 1)'],
+          [1020, BASE, 'cubic-bezier(0.25, 0.46, 0.45, 0.94)']
+        ], 1020, false);
+        if (hit.move) x.runs.push(x.box.animate([{ translate: '0 0' }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.15 }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.29 }, { translate: '0 0' }], { duration: 1020, easing: 'ease-out' }));
+        setTimeout(function () { kok(px, py, target, quiet); }, 150);
       }
 
       // 콕! 글자, 동그라미, 버튼이 눌리는 느낌
@@ -4432,9 +4437,9 @@
       ring.setAttribute('aria-hidden', 'true');
       function kok(px, py, target, quiet) {
         var y = py < 70 ? py + 26 : py - 46, x = Math.max(8, Math.min(window.innerWidth - 60, px - 24));
-        if (!quiet) word.animate([{ opacity: 0, transform: 'translate(' + x + 'px,' + (y + 12) + 'px) scale(.3)' }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1.25) rotate(-8deg)', offset: 0.22 }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(-5deg)', offset: 0.7 }, { opacity: 0, transform: 'translate(' + x + 'px,' + (y - 8) + 'px) scale(.95) rotate(-5deg)' }], { duration: 560, easing: 'ease-out' });
-        ring.animate([{ opacity: 1, transform: 'translate(' + px + 'px,' + py + 'px) scale(.2)' }, { opacity: 0, transform: 'translate(' + px + 'px,' + py + 'px) scale(1.7)' }], { duration: 420, easing: 'ease-out' });
-        if (target) target.animate([{ scale: '1' }, { scale: '0.955', offset: 0.25 }, { scale: '1.015', offset: 0.62 }, { scale: '1' }], { duration: 300, easing: 'ease-out' });
+        if (!quiet) word.animate([{ opacity: 0, transform: 'translate(' + x + 'px,' + (y + 12) + 'px) scale(.3)' }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1.15) rotate(-8deg)', offset: 0.22 }, { opacity: 1, transform: 'translate(' + x + 'px,' + y + 'px) scale(1) rotate(-5deg)', offset: 0.68 }, { opacity: 0, transform: 'translate(' + x + 'px,' + (y - 10) + 'px) scale(.95) rotate(-5deg)' }], { duration: 760, easing: 'ease-out' });
+        ring.animate([{ opacity: 1, transform: 'translate(' + px + 'px,' + py + 'px) scale(.2)' }, { opacity: 0, transform: 'translate(' + px + 'px,' + py + 'px) scale(1.6)' }], { duration: 620, easing: 'ease-out' });
+        if (target) target.animate([{ scale: '1' }, { scale: '0.968', offset: 0.25 }, { scale: '1.01', offset: 0.62 }, { scale: '1' }], { duration: 440, easing: 'ease-out' });
       }
 
       var show = new IntersectionObserver(function (list) {
@@ -4518,12 +4523,12 @@
         x.box.style.top = up + 'px';
         x.box.style.transform = x.flip ? 'scaleX(-1)' : '';
         if (x.fade) x.fade.cancel();
-        x.fade = x.box.animate([{ opacity: 0, translate: (x.flip ? -34 : 34) + 'px 10px' }, { opacity: 1, translate: '0 0' }], { duration: 120, easing: 'ease-out', fill: 'forwards' });
+        x.fade = x.box.animate([{ opacity: 0, translate: (x.flip ? -34 : 34) + 'px 10px' }, { opacity: 1, translate: '0 0' }], { duration: 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
         return x;
       }
       function leave(wait) {
         if (!mini || !mini.fade) return;
-        mini.fade = mini.box.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: (mini.flip ? -30 : 30) + 'px 8px' }], { duration: 190, delay: wait, easing: 'ease-in', fill: 'both' });
+        mini.fade = mini.box.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: (mini.flip ? -30 : 30) + 'px 8px' }], { duration: 280, delay: wait, easing: 'ease-in', fill: 'both' });
         mini.fade.onfinish = function () { stop(mini); };
       }
       function button(e) {
@@ -4537,12 +4542,12 @@
         now.who = now.home ? home : enter(now.x, now.y);
         lift(now.who, now.x, now.y);
         clearTimeout(giveUp);
-        giveUp = setTimeout(cancel, 900);
+        giveUp = setTimeout(cancel, 1200);
       }, { passive: true });
       function cancel() { // 누르다 말거나 화면을 밀었을 때
         clearTimeout(giveUp);
         if (!now) return;
-        if (now.home) play(home, [[220, BASE]], 220, false); else leave(0);
+        if (now.home) play(home, [[360, BASE]], 360, false); else leave(0);
         now = null;
       }
       document.addEventListener('pointercancel', cancel, { passive: true });
@@ -4559,7 +4564,7 @@
         }
         turn++;
         strike(n.who, n.x, n.y, b);
-        if (!n.home) leave(430);
+        if (!n.home) leave(760);
       }, true);
 
       // 마우스를 쓰는 PC: 커서를 버튼에 올리면 버튼 오른쪽 끝을 살짝 콕 찍음(글자는 "콕!" 없이)
@@ -4581,8 +4586,8 @@
             setTimeout(function () {
               if (turn !== mine) return; // 그 사이에 눌렀으면 누른 쪽이 먼저
               strike(who, px, py, b, true);
-              if (who !== home) leave(400);
-            }, 130);
+              if (who !== home) leave(760);
+            }, 240);
           }, 70);
         }, { passive: true });
       }
