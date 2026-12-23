@@ -4237,6 +4237,7 @@
        - 첫 화면: 전화·문자 버튼 옆 빨간 굴착기가 조금씩 움직이고, 맨 위 전화·문자 버튼(.hero-cta)을 누르면 바가지로 누른 자리를 콕 찍습니다. PC에서는 커서를 올려도 찍습니다. 이 버튼들에는 폭죽이 없습니다.
        - 나머지 버튼·장비 카드·사진 확대·사진 모달 단추: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 작고 귀엽게 터지고 0.9~1.16초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
        - 손가락을 누르는 순간부터 미리 터뜨려 문자·전화 앱이 열리기 전에 보이게 합니다. 누르다 말거나 화면을 밀었을 때는 터지지 않습니다. 전화·문자 연결은 기다리게 하지 않습니다.
+       - 첫 터치부터 바로 터지도록 폭죽 레이어와 누르기 감지를 미리 준비해 두고, 첫 프레임부터 보이게 합니다.
        - 보유 장비: 그림 문자 대신 캐릭터가 들썩입니다.
        - 연말 장식이 끝나는 HOLIDAY_END(2027-01-01) 뒤에는 폭죽이 터지지 않습니다.
        - 되돌리려면 [CHAR]부터 [/CHAR]까지 이 덩어리만 지우면 됩니다. 다른 곳은 고치지 않았습니다.
@@ -4296,7 +4297,7 @@
     .xc-ring { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 94; pointer-events: none; opacity: 0; border-radius: 50%; border: 3px solid #ffd45e; }
 
     /* 크리스마스 폭죽: 버튼을 누른 자리에서 색종이·별·눈꽃이 사방으로 터짐 */
-    .xb-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 110; overflow: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
+    .xb-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 110; overflow: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; transform: translateZ(0); will-change: transform; }
     .xb-burst { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
     .xb-p { position: absolute; display: block; pointer-events: none; opacity: 0; will-change: transform, opacity; }
     .xb-flash { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 214, 0.62) 0%, rgba(244, 196, 48, 0.26) 40%, rgba(244, 196, 48, 0) 72%); }
@@ -4599,10 +4600,18 @@
       var XMAS = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166', '#FFFFFF'];
       var XMAS_RIBBON = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166'];
       var burstLayer = null;
+      function ensureBurstLayer() {
+        if (burstLayer) return burstLayer;
+        if (document.documentElement.classList.contains('holiday-over')) return null; // 연말 장식이 끝나면 만들지 않음
+        burstLayer = add('div', 'xb-layer'); burstLayer.setAttribute('aria-hidden', 'true'); document.body.appendChild(burstLayer);
+        return burstLayer;
+      }
+      ensureBurstLayer(); // 첫 터치 전에 미리 만들어 GPU 레이어를 올려 둠(첫 탭부터 바로 터짐)
       function xmasBurst(px, py) {
         if (document.documentElement.classList.contains('holiday-over')) return; // 연말 장식이 끝나면 터지지 않음
-        if (!burstLayer) { burstLayer = add('div', 'xb-layer'); burstLayer.setAttribute('aria-hidden', 'true'); document.body.appendChild(burstLayer); }
-        var box = add('span', 'xb-burst', burstLayer);
+        var layer = ensureBurstLayer();
+        if (!layer) return;
+        var box = add('span', 'xb-burst', layer);
         box.style.left = px + 'px';
         box.style.top = py + 'px';
         var small = window.innerWidth < 680;
@@ -4643,9 +4652,9 @@
           var spin = (Math.random() < 0.5 ? -1 : 1) * (110 + Math.random() * 260);
           var dur = 900 + Math.random() * 260; // 0.9~1.16초
           var a = p.animate([
-            { transform: 'translate(0px, 0px) rotate(0deg) scale(0.35)', opacity: 0 },
-            { transform: 'translate(' + (dx * 0.3).toFixed(1) + 'px,' + (dy * 0.3 + rise * 0.7).toFixed(1) + 'px) rotate(' + (spin * 0.3).toFixed(0) + 'deg) scale(1)', opacity: 0.95, offset: 0.3 },
-            { transform: 'translate(' + (dx * 0.7).toFixed(1) + 'px,' + (dy * 0.7 + rise).toFixed(1) + 'px) rotate(' + (spin * 0.7).toFixed(0) + 'deg) scale(1)', opacity: 0.88, offset: 0.7 },
+            { transform: 'translate(0px, 0px) rotate(0deg) scale(0.35)', opacity: 0.65 },
+            { transform: 'translate(' + (dx * 0.3).toFixed(1) + 'px,' + (dy * 0.3 + rise * 0.7).toFixed(1) + 'px) rotate(' + (spin * 0.3).toFixed(0) + 'deg) scale(1)', opacity: 0.95, offset: 0.25 },
+            { transform: 'translate(' + (dx * 0.7).toFixed(1) + 'px,' + (dy * 0.7 + rise).toFixed(1) + 'px) rotate(' + (spin * 0.7).toFixed(0) + 'deg) scale(1)', opacity: 0.85, offset: 0.65 },
             { transform: 'translate(' + dx.toFixed(1) + 'px,' + (dy + drop).toFixed(1) + 'px) rotate(' + spin.toFixed(0) + 'deg) scale(0.75)', opacity: 0, offset: 1 }
           ], { duration: dur, easing: 'cubic-bezier(0.33, 1, 0.68, 1)', fill: 'forwards' }); // 한 곡선으로 이어서 부드럽게 감속
           (function (el, an) { an.onfinish = function () { if (el.parentNode) el.parentNode.removeChild(el); settled(); }; })(p, a);
@@ -4673,7 +4682,7 @@
         var p = press;
         // 손가락을 거의 안 움직인 채 누르고 있으면 미리 터뜨려, 문자·전화 앱이 열리기 전에 폭죽이 보이게 함(스크롤은 움직임이 생겨 먼저 걸러짐)
         p.timer = setTimeout(function () { if (press === p && p.live && !p.fired && p.move <= 6) firePress(p); }, 70);
-      }, { passive: true });
+      }, { capture: true, passive: true }); // 캡처 단계에서 먼저 받아 첫 터치를 놓치지 않음
       document.addEventListener('pointermove', function (e) { // 화면을 밀거나 스크롤하면 터지지 않음(엄지가 조금 흔들리는 탭은 살림)
         if (press && e.pointerId === press.id && press.live) {
           var d = Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y);
