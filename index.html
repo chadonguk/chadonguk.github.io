@@ -4235,8 +4235,8 @@
   </script>
   <!-- [CHAR 2026-12-23] 움직이는 장비 캐릭터 + 크리스마스 폭죽
        - 첫 화면: 전화·문자 버튼 옆 빨간 굴착기가 조금씩 움직이고, 맨 위 전화·문자 버튼(.hero-cta)을 누르면 바가지로 누른 자리를 콕 찍습니다. PC에서는 커서를 올려도 찍습니다. 이 버튼들에는 폭죽이 없습니다.
-       - 나머지 버튼·장비 카드: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 작고 귀엽게 터지고 0.86~1.15초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
-       - 누르다 말거나 화면을 밀었을 때는 터지지 않습니다. 전화·문자 연결은 기다리게 하지 않습니다.
+       - 나머지 버튼·장비 카드·사진 확대·사진 모달 단추: 누른 자리에서 크리스마스 폭죽(색종이·별·눈꽃·스파클)이 작고 귀엽게 터지고 0.9~1.16초 뒤 사라집니다. PC에서도 커서를 올릴 때가 아니라 누를 때만 터집니다.
+       - 손가락을 누르는 순간부터 미리 터뜨려 문자·전화 앱이 열리기 전에 보이게 합니다. 누르다 말거나 화면을 밀었을 때는 터지지 않습니다. 전화·문자 연결은 기다리게 하지 않습니다.
        - 보유 장비: 그림 문자 대신 캐릭터가 들썩입니다.
        - 연말 장식이 끝나는 HOLIDAY_END(2027-01-01) 뒤에는 폭죽이 터지지 않습니다.
        - 되돌리려면 [CHAR]부터 [/CHAR]까지 이 덩어리만 지우면 됩니다. 다른 곳은 고치지 않았습니다.
@@ -4244,6 +4244,7 @@
   <style id="charStyle">
     .xc { position: relative; display: block; aspect-ratio: 1152 / 864; pointer-events: none; -webkit-user-select: none; user-select: none; }
     .xc-in, .xc-g { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+    .xc, .xc-in, .xc-boom, .xc-stick, .xc-bucket { will-change: transform; }
     .xc img, .xc svg { position: absolute; display: block; max-width: none; }
     .xc::before { content: ""; position: absolute; left: 37%; bottom: 0.5%; width: 60%; height: 13%; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0)); }
     .xc-boom { transform: rotate(6deg); }
@@ -4257,10 +4258,10 @@
     @keyframes xcBody { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-0.9%) rotate(-0.5deg); } }
     @keyframes xcBlink { 0%, 93.5%, 100% { opacity: 0; } 95%, 98% { opacity: 1; } }
     @keyframes xcBreath { 0%, 52% { opacity: 0; transform: translate(0, 0) scaleX(-1) scale(0.3); } 62% { opacity: 0.95; } 90%, 100% { opacity: 0; transform: translate(-20%, -16%) scaleX(-1) scale(1.3); } }
-    .xc.is-live .xc-boom { animation: xcBoom 3.4s ease-in-out infinite; }
-    .xc.is-live .xc-stick { animation: xcStick 3.4s ease-in-out infinite; }
-    .xc.is-live .xc-bucket { animation: xcBucket 3.4s ease-in-out infinite; }
-    .xc.is-live .xc-in { animation: xcBody 1.7s ease-in-out infinite; transform-origin: 72% 94%; }
+    .xc.is-live .xc-boom { animation: xcBoom 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .xc.is-live .xc-stick { animation: xcStick 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .xc.is-live .xc-bucket { animation: xcBucket 3.4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .xc.is-live .xc-in { animation: xcBody 1.7s cubic-bezier(0.37, 0, 0.63, 1) infinite; transform-origin: 72% 94%; }
     .xc.is-live .xc-lid { animation: xcBlink 4.3s linear infinite; }
     .xc.is-live .xc-breath { animation: xcBreath 5.2s ease-out infinite; }
 
@@ -4290,14 +4291,15 @@
 
     /* 맨 위 전화·문자 버튼의 콕 찍기(PC에서는 작은 굴착기가 옆에서 나옴) */
     .xc-mini { position: fixed; left: 0; top: 0; width: 150px; z-index: 95; opacity: 0; }
+    .xc-mini, .xc-kok, .xc-ring { will-change: transform, opacity; }
     .xc-kok { position: fixed; left: 0; top: 0; z-index: 96; pointer-events: none; opacity: 0; padding: 2px 9px 3px; border-radius: 999px; font-size: 15px; font-weight: 900; line-height: 1.3; color: #7a1420; background: #ffe08a; border: 2px solid #ffffff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); white-space: nowrap; }
     .xc-ring { position: fixed; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; z-index: 94; pointer-events: none; opacity: 0; border-radius: 50%; border: 3px solid #ffd45e; }
 
     /* 크리스마스 폭죽: 버튼을 누른 자리에서 색종이·별·눈꽃이 사방으로 터짐 */
-    .xb-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 97; overflow: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
+    .xb-layer { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 110; overflow: hidden; pointer-events: none; -webkit-user-select: none; user-select: none; }
     .xb-burst { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
     .xb-p { position: absolute; display: block; pointer-events: none; opacity: 0; will-change: transform, opacity; }
-    .xb-flash { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 214, 0.72) 0%, rgba(244, 196, 48, 0.34) 38%, rgba(244, 196, 48, 0) 70%); }
+    .xb-flash { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255, 246, 214, 0.62) 0%, rgba(244, 196, 48, 0.26) 40%, rgba(244, 196, 48, 0) 72%); }
     .xb-dot { border-radius: 50%; }
     .xb-ribbon { border-radius: 2px; box-shadow: 0 0 3px rgba(0, 0, 0, 0.14); }
     .xb-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
@@ -4305,7 +4307,7 @@
 
     /* 보유 장비 캐릭터 */
     .equip-icon.eq-char { width: 92px; height: 78px; background: none; border: 0; border-radius: 0; align-self: center; }
-    .equip-icon.eq-char img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.25)); transform-origin: 50% 92%; }
+    .equip-icon.eq-char img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; filter: drop-shadow(0 4px 5px rgba(15, 23, 42, 0.25)); transform-origin: 50% 92%; will-change: transform; }
     @media (min-width: 640px) { .equip-icon.eq-char { width: 116px; height: 96px; } }
     @media (max-width: 349px) { .equip-icon.eq-char { width: 72px; height: 62px; } }
     @media (prefers-color-scheme: dark) { .equip-icon.eq-char img { filter: drop-shadow(0 0 5px rgba(190, 215, 255, 0.28)); } }
@@ -4314,13 +4316,13 @@
     @keyframes eqJelly { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.025, 0.965); } }
     @keyframes eqLook { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
     @keyframes eqDig { 0%, 100% { transform: rotate(6deg); } 50% { transform: rotate(-12deg); } }
-    @keyframes eqHop { 0% { transform: translateY(0) scale(1, 1); } 18% { transform: translateY(0) scale(1.1, 0.86); } 48% { transform: translateY(-17px) scale(0.96, 1.06); } 78% { transform: translateY(0) scale(1.07, 0.92); } 100% { transform: translateY(0) scale(1, 1); } }
-    .eq-char.is-live img { animation: eqBob 2.6s ease-in-out infinite; }
+    @keyframes eqHop { 0% { transform: translateY(0); animation-timing-function: cubic-bezier(0.25, 0.8, 0.45, 1); } 44% { transform: translateY(-15px); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.6); } 80% { transform: translateY(0); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); } 90% { transform: translateY(-3px); animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1); } 100% { transform: translateY(0); } }
+    .eq-char.is-live img { animation: eqBob 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
     .eq-char.is-live.eq-dump img { animation: eqVroom 3.8s linear infinite; }
-    .eq-char.is-live.eq-washer img { animation: eqJelly 1.5s ease-in-out infinite; }
-    .eq-char.is-live.eq-camera img { animation: eqLook 3.2s ease-in-out infinite; }
-    .eq-char.is-live.eq-scoop img { animation: eqDig 2.2s ease-in-out infinite; transform-origin: 62% 12%; }
-    .equip-icon.eq-char.is-hop img { animation: eqHop 0.52s ease-out 1; }
+    .eq-char.is-live.eq-washer img { animation: eqJelly 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .eq-char.is-live.eq-camera img { animation: eqLook 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+    .eq-char.is-live.eq-scoop img { animation: eqDig 2.2s cubic-bezier(0.37, 0, 0.63, 1) infinite; transform-origin: 62% 12%; }
+    .equip-icon.eq-char.is-hop img { animation: eqHop 0.68s 1; }
     @media (prefers-reduced-motion: reduce) { .xc *, .eq-char img { animation: none !important; } .xb-layer { display: none !important; } }
   </style>
   <script>
@@ -4422,13 +4424,13 @@
       function strike(x, px, py, target, quiet) {
         var t = aim(x, px, py), hit = solve(t.x, t.y, -20), up = solve(t.x + 10, t.y - 95, 6);
         play(x, [
-          [220, hit, 'cubic-bezier(0.37, 0, 0.63, 1)'],
-          [380, hit, 'ease-in-out'],
-          [680, up, 'cubic-bezier(0.22, 1, 0.36, 1)'],
-          [1280, BASE, 'cubic-bezier(0.25, 0.46, 0.45, 0.94)']
-        ], 1280, false, 'cubic-bezier(0.37, 0, 0.63, 1)');
-        if (hit.move) x.runs.push(x.box.animate([{ translate: '0 0' }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.17 }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.30 }, { translate: '0 0' }], { duration: 1280, easing: 'cubic-bezier(0.37, 0, 0.63, 1)' }));
-        setTimeout(function () { kok(px, py, target, quiet); }, 210);
+          [260, hit, 'cubic-bezier(0.37, 0, 0.63, 1)'],
+          [440, hit, 'cubic-bezier(0.37, 0, 0.63, 1)'],
+          [780, up, 'cubic-bezier(0.22, 1, 0.36, 1)'],
+          [1360, BASE, 'cubic-bezier(0.37, 0, 0.63, 1)']
+        ], 1360, false, 'cubic-bezier(0.37, 0, 0.63, 1)');
+        if (hit.move) x.runs.push(x.box.animate([{ translate: '0 0' }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.16 }, { translate: hit.move * t.k * (x.flip ? -1 : 1) + 'px 0', offset: 0.32 }, { translate: '0 0' }], { duration: 1360, easing: 'cubic-bezier(0.37, 0, 0.63, 1)' }));
+        setTimeout(function () { kok(px, py, target, quiet); }, 230);
       }
 
       // 콕! 글자, 동그라미, 버튼이 눌리는 느낌
@@ -4504,7 +4506,7 @@
           box.classList.remove('is-hop');
           void box.offsetWidth;
           box.classList.add('is-hop');
-          setTimeout(function () { box.classList.remove('is-hop'); }, 540);
+          setTimeout(function () { box.classList.remove('is-hop'); }, 720);
         });
       });
       if (calm) return;
@@ -4565,7 +4567,7 @@
         }
         turn++;
         strike(n.who, n.x, n.y, b);
-        if (!n.home) leave(960);
+        if (!n.home) leave(1040);
       }, true);
 
       // 마우스를 쓰는 PC: 커서를 버튼에 올리면 버튼 오른쪽 끝을 살짝 콕 찍음(글자는 "콕!" 없이)
@@ -4587,13 +4589,13 @@
             setTimeout(function () {
               if (turn !== mine) return; // 그 사이에 눌렀으면 누른 쪽이 먼저
               strike(who, px, py, b, true);
-              if (who !== home) leave(960);
+              if (who !== home) leave(1040);
             }, 300);
           }, 70);
         }, { passive: true });
       }
 
-      // 크리스마스 폭죽: 누른 자리에서 색종이·별·눈꽃이 작고 귀엽게 터지고 0.86~1.15초 뒤 사라짐
+      // 크리스마스 폭죽: 누른 자리에서 색종이·별·눈꽃이 작고 귀엽게 터지고 0.9~1.16초 뒤 사라짐
       var XMAS = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166', '#FFFFFF'];
       var XMAS_RIBBON = ['#E63946', '#D62828', '#2A9D8F', '#1B7F4B', '#F4C430', '#FFD166'];
       var burstLayer = null;
@@ -4604,12 +4606,12 @@
         box.style.left = px + 'px';
         box.style.top = py + 'px';
         var small = window.innerWidth < 680;
-        var fs = small ? 48 : 60, flash = add('span', 'xb-flash', box);
+        var fs = small ? 46 : 58, flash = add('span', 'xb-flash', box);
         flash.style.width = fs + 'px'; flash.style.height = fs + 'px';
         var fa = flash.animate([
-          { transform: 'translate(-50%, -50%) scale(0.3)', opacity: 0.55 },
-          { transform: 'translate(-50%, -50%) scale(1.25)', opacity: 0 }
-        ], { duration: 460, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+          { transform: 'translate(-50%, -50%) scale(0.35)', opacity: 0.55 },
+          { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 0 }
+        ], { duration: 520, easing: 'cubic-bezier(0.33, 1, 0.68, 1)' });
         fa.onfinish = function () { if (flash.parentNode) flash.parentNode.removeChild(flash); };
 
         var n = small ? 14 : 18, left = n; // 모바일 14개, PC 18개 — 작고 귀엽게
@@ -4634,46 +4636,77 @@
           p.style.background = col;
 
           var ang = Math.PI * 2 * (i * 11 % n) / n + (Math.random() - 0.5) * 0.45; // 사방으로 고르게
-          var reach = (small ? 30 : 38) + Math.random() * (small ? 36 : 44); // 예전의 약 57% — 누른 자리에 가깝게
-          var rise = -4 - Math.random() * 9; // 가운데가 살짝 떠오름
-          var drop = 8 + Math.random() * 14; // 끝에서 살짝 내려앉음
+          var reach = (small ? 25 : 28) + Math.random() * (small ? 24 : 22); // 작고 귀엽게(약 25~50px), 누른 자리에 가깝게
+          var rise = -5 - Math.random() * 8; // 가운데가 살짝 떠오름
+          var drop = 5 + Math.random() * 8; // 끝에서 살짝 내려앉음
           var dx = Math.cos(ang) * reach, dy = Math.sin(ang) * reach * 0.94;
-          var spin = (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 300);
-          var dur = 860 + Math.random() * 290; // 0.86~1.15초
+          var spin = (Math.random() < 0.5 ? -1 : 1) * (110 + Math.random() * 260);
+          var dur = 900 + Math.random() * 260; // 0.9~1.16초
           var a = p.animate([
-            { transform: 'translate(0px, 0px) rotate(0deg) scale(0.4)', opacity: 0, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
-            { transform: 'translate(' + (dx * 0.55).toFixed(1) + 'px,' + (dy * 0.55 + rise * 0.6).toFixed(1) + 'px) rotate(' + (spin * 0.35).toFixed(0) + 'deg) scale(1.08)', opacity: 1, offset: 0.24, easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)' },
-            { transform: 'translate(' + (dx * 0.9).toFixed(1) + 'px,' + (dy * 0.9 + rise).toFixed(1) + 'px) rotate(' + (spin * 0.75).toFixed(0) + 'deg) scale(1)', opacity: 1, offset: 0.62, easing: 'cubic-bezier(0.37, 0, 0.63, 1)' },
-            { transform: 'translate(' + (dx * 1.0).toFixed(1) + 'px,' + (dy + drop).toFixed(1) + 'px) rotate(' + spin.toFixed(0) + 'deg) scale(0.8)', opacity: 0, offset: 1 }
-          ], { duration: dur, easing: 'linear', fill: 'forwards' });
+            { transform: 'translate(0px, 0px) rotate(0deg) scale(0.35)', opacity: 0 },
+            { transform: 'translate(' + (dx * 0.3).toFixed(1) + 'px,' + (dy * 0.3 + rise * 0.7).toFixed(1) + 'px) rotate(' + (spin * 0.3).toFixed(0) + 'deg) scale(1)', opacity: 0.95, offset: 0.3 },
+            { transform: 'translate(' + (dx * 0.7).toFixed(1) + 'px,' + (dy * 0.7 + rise).toFixed(1) + 'px) rotate(' + (spin * 0.7).toFixed(0) + 'deg) scale(1)', opacity: 0.88, offset: 0.7 },
+            { transform: 'translate(' + dx.toFixed(1) + 'px,' + (dy + drop).toFixed(1) + 'px) rotate(' + spin.toFixed(0) + 'deg) scale(0.75)', opacity: 0, offset: 1 }
+          ], { duration: dur, easing: 'cubic-bezier(0.33, 1, 0.68, 1)', fill: 'forwards' }); // 한 곡선으로 이어서 부드럽게 감속
           (function (el, an) { an.onfinish = function () { if (el.parentNode) el.parentNode.removeChild(el); settled(); }; })(p, a);
         }
       }
 
-      // 폭죽이 터질 곳: 맨 위 전화·문자 버튼(.hero-cta)은 빼고 나머지 버튼·장비 카드
+      // 폭죽이 터질 곳: 맨 위 전화·문자 버튼(.hero-cta)만 빼고 나머지 버튼·장비 카드·사진 확대·사진 모달 단추
       function burstTarget(e) {
         var b = e.target.closest && e.target.closest('a[href], button, .equip-card');
-        return b && !b.closest('.hero-cta, .photo-modal, .work-zoom') ? b : null;
+        return b && !b.closest('.hero-cta') ? b : null;
       }
       var press = null;
+      function holdTimer(p) { if (p && p.timer) { clearTimeout(p.timer); p.timer = 0; } }
+      function firePress(p) {
+        if (!p || p.fired) return;
+        p.fired = true;
+        holdTimer(p);
+        xmasBurst(p.x, p.y);
+      }
       document.addEventListener('pointerdown', function (e) {
+        if (press) holdTimer(press);
         var b = burstTarget(e);
-        press = b && e.button <= 0 ? { b: b, id: e.pointerId, x: e.clientX, y: e.clientY, live: true } : null;
+        press = b && e.button <= 0 ? { b: b, id: e.pointerId, x: e.clientX, y: e.clientY, move: 0, live: true, fired: false, timer: 0, ts: Date.now() } : null;
+        if (!press) return;
+        var p = press;
+        // 손가락을 거의 안 움직인 채 누르고 있으면 미리 터뜨려, 문자·전화 앱이 열리기 전에 폭죽이 보이게 함(스크롤은 움직임이 생겨 먼저 걸러짐)
+        p.timer = setTimeout(function () { if (press === p && p.live && !p.fired && p.move <= 6) firePress(p); }, 70);
       }, { passive: true });
-      document.addEventListener('pointermove', function (e) { // 화면을 밀거나 스크롤하면 터지지 않음
-        if (press && e.pointerId === press.id && Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) > 10) press.live = false;
+      document.addEventListener('pointermove', function (e) { // 화면을 밀거나 스크롤하면 터지지 않음(엄지가 조금 흔들리는 탭은 살림)
+        if (press && e.pointerId === press.id && press.live) {
+          var d = Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y);
+          if (d > press.move) press.move = d;
+          if (d > 24) { press.live = false; holdTimer(press); }
+        }
       }, { passive: true });
       document.addEventListener('pointercancel', function (e) {
-        if (press && e.pointerId === press.id) press.live = false;
+        if (press && e.pointerId === press.id) { press.live = false; holdTimer(press); }
+      }, { passive: true });
+      document.addEventListener('pointerup', function (e) { // 손을 떼는 순간(click보다 먼저) 바로 터뜨림
+        var p = press;
+        if (!p || e.pointerId !== p.id || !p.live || p.fired) return;
+        var r = p.b.getBoundingClientRect(), m = 6;
+        if (e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m) firePress(p);
+        else { p.live = false; holdTimer(p); }
+      }, { passive: true });
+      window.addEventListener('scroll', function () { // 누른 채 화면이 움직이면 터뜨리지 않음
+        if (press && !press.fired) { press.live = false; holdTimer(press); }
       }, { passive: true });
       document.addEventListener('click', function (e) {
         var b = burstTarget(e), p = press;
         press = null;
         if (!b) return;
-        if (p && p.b === b && !p.live) return; // 누르다 말았거나 밀어서 넘긴 경우
+        if (p && Date.now() - p.ts > 1500) p = null; // 오래된 누름 흔적은 무시(자판 클릭 등)
+        if (p && p.b === b) {
+          if (!p.live) return; // 누르다 말았거나 밀어서 넘긴 경우
+          if (p.fired) return; // 누르는 중이거나 손을 뗄 때 이미 터짐(두 번 터지지 않음)
+          firePress(p);
+          return;
+        }
         var x, y;
-        if (p && p.b === b) { x = p.x; y = p.y; }
-        else if (e.detail === 0 || (!e.clientX && !e.clientY)) { // 자판으로 눌렀을 때
+        if (e.detail === 0 || (!e.clientX && !e.clientY)) { // 자판으로 눌렀을 때
           var r = b.getBoundingClientRect();
           x = r.left + r.width * 0.5; y = r.top + r.height * 0.5;
         } else { x = e.clientX; y = e.clientY; }
