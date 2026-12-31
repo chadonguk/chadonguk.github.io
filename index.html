@@ -2320,7 +2320,9 @@
       }
     }
 
-    /* 크리스마스 캐롤 플로팅 ON/OFF 필 */
+    /* 크리스마스 캐롤 플로팅 ON/OFF 필
+       - 좁은 화면에서는 z-index를 푸터(46)보다 낮게 두어, 맨 아래 푸터에 닿으면
+         단추가 푸터 뒤로 들어가 새해 인사 글자를 가리지 않게 함. 아래 전화줄(50)·점프바(48)는 푸터 위에 그대로. */
     .holiday-music-toggle {
       position: fixed;
       right: 14px;
@@ -2377,6 +2379,21 @@
       .holiday-music-toggle {
         right: 22px;
         bottom: calc(77px + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* 좁은 화면: '캐롤 끔' 단추가 푸터 뒤로 들어가 새해 인사(right 쪽 끝)를 가리지 않게 */
+    @media (max-width: 639px) {
+      .foot {
+        z-index: 46;
+      }
+
+      .jump-bar {
+        z-index: 48;
+      }
+
+      .holiday-music-toggle {
+        z-index: 45;
       }
     }
 
