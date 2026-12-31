@@ -2935,6 +2935,560 @@
     }
   </style>
 
+  <style id="qualityV3Style">
+    /* ============================================================
+       [2026-12-31 QUALITY v3] 타사 벤치마킹 디테일 — 시안(미배포)
+       - 기존 틀·색감(--변수)·글자 크기·장비 캐릭터·연말/새해 장식은 그대로.
+       - 추가분: 읽기 진행 바 · 점프바 유리 · 스크롤 리빌 · 스탯 카운트업 ·
+         사실 티커 · 카드 질감/호버 · CTA 시머/터치 리플 · 진행 순서 바 ·
+         상담 전 체크리스트 · 60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 ·
+         (연말 장식이 끝난 뒤) 섹션 헤어라인 구분선.
+       - 되돌리려면 이 <style> 블록과 맨 아래 [QUALITY v3] 스크립트만 지우면 됩니다.
+       - 동작하는 효과는 html.v3-js 가 있을 때만 켜집니다(스크립트가 안 되면 원래 화면 그대로).
+       ============================================================ */
+
+    html.v3-js {
+      --v3-gold: #b08a45;
+      --v3-gold-bright: #e2c27f;
+      --v3-tick-bg-a: #ffffff;
+      --v3-tick-bg-b: #f3f1ea;
+      --v3-tick-line: var(--border);
+      --v3-tick-text: #3f4652;
+      --v3-tick-sep: #b08a45;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html.v3-js {
+        --v3-gold: #d6b26c;
+        --v3-gold-bright: #f0d49a;
+        --v3-tick-bg-a: #0a0d13;
+        --v3-tick-bg-b: #10151f;
+        --v3-tick-line: rgba(255, 255, 255, 0.07);
+        --v3-tick-text: #cbd5e1;
+        --v3-tick-sep: #d6b26c;
+      }
+    }
+
+    /* 1) 맨 위 읽기 진행 바 (딥 틸 → 골드) */
+    .v3-progress {
+      position: fixed;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 3px;
+      z-index: 70;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .v3-progress > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #0d9488 0%, #2dd4bf 44%, #5eead4 64%, #d6b26c 100%);
+      box-shadow: 0 0 10px rgba(94, 234, 212, 0.5);
+    }
+
+    /* 2) 점프바: 스크롤로 위에 붙으면 반투명 유리 + 그림자 */
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .jump-bar.is-stuck {
+        background: rgba(255, 255, 255, 0.78);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        backdrop-filter: blur(14px) saturate(1.3);
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      }
+      @media (max-width: 859px) {
+        .jump-bar.is-stuck::after {
+          background: linear-gradient(to left, rgba(255, 255, 255, 0.92) 18%, transparent 100%);
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        .jump-bar.is-stuck {
+          background: rgba(12, 13, 16, 0.74);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+        }
+        @media (max-width: 859px) {
+          .jump-bar.is-stuck::after {
+            background: linear-gradient(to left, rgba(12, 13, 16, 0.9) 18%, transparent 100%);
+          }
+        }
+      }
+    }
+
+    /* 3) 스크롤 진입 리빌 (카드가 아래에서 살짝 올라오며 나타남 · 스태거) */
+    html.v3-js .v3-reveal { opacity: 0; transform: translateY(18px); }
+    html.v3-js .v3-reveal.v3-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--v3-delay, 0ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.v3-js .v3-reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* 4) 히어로 스탯 숫자: 카운트업 중 폭 흔들림 방지 + 은은한 틸 그라데이션 */
+    .hero-stats .stat-num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .hero-stats .stat-num {
+        background: linear-gradient(180deg, #b6fff4 0%, #5eead4 52%, #2dd4bf 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: #5eead4;
+      }
+    }
+
+    /* 5) 확인된 사실 티커 (히어로 아래 · 천천히 흐름) */
+    .v3-ticker {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--v3-tick-line);
+      background: linear-gradient(90deg, var(--v3-tick-bg-a) 0%, var(--v3-tick-bg-b) 50%, var(--v3-tick-bg-a) 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, #000 26px, #000 calc(100% - 26px), transparent 100%);
+    }
+    .v3-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: v3-marquee 46s linear infinite;
+      will-change: transform;
+    }
+    .v3-ticker-group {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .v3-ticker-group li {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: var(--v3-tick-text);
+    }
+    .v3-ticker-group li::after {
+      content: "✦";
+      margin: 0 13px 0 15px;
+      font-size: 11px;
+      line-height: 1;
+      color: var(--v3-tick-sep);
+    }
+    @keyframes v3-marquee {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (hover: hover) {
+      .v3-ticker:hover .v3-ticker-track { animation-play-state: paused; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v3-ticker { -webkit-mask-image: none; mask-image: none; }
+      .v3-ticker-track { animation: none; width: 100%; }
+      .v3-ticker-group { flex-wrap: wrap; justify-content: center; padding: 4px 12px; }
+      .v3-ticker-group[aria-hidden="true"] { display: none; }
+      .v3-ticker-group li { padding: 4px 0; }
+    }
+
+    /* 6) 카드 표면 질감 · 호버 리프트 · 테두리 글로우 · 사진 호버 줌 */
+    @media (prefers-color-scheme: dark) {
+      html.v3-js .trust-card,
+      html.v3-js .problem-card,
+      html.v3-js .equip-card,
+      html.v3-js .process-step,
+      html.v3-js .work-card,
+      html.v3-js .faq-item,
+      html.v3-js .service-panel,
+      html.v3-js .loc-card,
+      html.v3-js .area-guide,
+      html.v3-js .builder-card,
+      html.v3-js .prep-card {
+        background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 46%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055), 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+    }
+    @media (prefers-color-scheme: light) {
+      html.v3-js .trust-card,
+      html.v3-js .problem-card,
+      html.v3-js .equip-card,
+      html.v3-js .process-step,
+      html.v3-js .work-card,
+      html.v3-js .faq-item,
+      html.v3-js .service-panel,
+      html.v3-js .loc-card,
+      html.v3-js .area-guide,
+      html.v3-js .builder-card,
+      html.v3-js .prep-card {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html.v3-js .problem-card:hover,
+      html.v3-js .trust-card:hover,
+      html.v3-js .equip-card:hover,
+      html.v3-js .process-step:hover,
+      html.v3-js .work-card:hover,
+      html.v3-js .faq-item:hover,
+      html.v3-js .service-panel:hover,
+      html.v3-js .loc-card:hover,
+      html.v3-js .area-guide:hover,
+      html.v3-js .builder-card:hover,
+      html.v3-js .prep-card:hover {
+        border-color: rgba(20, 184, 166, 0.48);
+      }
+      html.v3-js .problem-card:hover,
+      html.v3-js .trust-card:hover,
+      html.v3-js .equip-card:hover,
+      html.v3-js .process-step:hover,
+      html.v3-js .work-card:hover {
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(20, 184, 166, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+      @media (prefers-color-scheme: light) {
+        html.v3-js .problem-card:hover,
+        html.v3-js .trust-card:hover,
+        html.v3-js .equip-card:hover,
+        html.v3-js .process-step:hover,
+        html.v3-js .work-card:hover {
+          box-shadow: 0 12px 26px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 118, 110, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+        html.v3-js .problem-card:hover,
+        html.v3-js .trust-card:hover,
+        html.v3-js .equip-card:hover,
+        html.v3-js .process-step:hover,
+        html.v3-js .work-card:hover,
+        html.v3-js .faq-item:hover,
+        html.v3-js .service-panel:hover,
+        html.v3-js .loc-card:hover,
+        html.v3-js .area-guide:hover,
+        html.v3-js .builder-card:hover,
+        html.v3-js .prep-card:hover {
+          border-color: rgba(15, 118, 110, 0.42);
+        }
+      }
+    }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      html.v3-js .problem-card,
+      html.v3-js .trust-card,
+      html.v3-js .equip-card,
+      html.v3-js .process-step,
+      html.v3-js .work-card {
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      }
+      html.v3-js .problem-card:hover,
+      html.v3-js .trust-card:hover,
+      html.v3-js .equip-card:hover,
+      html.v3-js .process-step:hover,
+      html.v3-js .work-card:hover {
+        transform: translateY(-3px);
+      }
+    }
+    html.v3-js .work-zoom { overflow: hidden; }
+    html.v3-js .work-card img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      html.v3-js .work-card:hover img { transform: scale(1.05); }
+    }
+    html.v3-js .problem-icon {
+      background: linear-gradient(155deg, var(--accent-soft) 0%, rgba(20, 184, 166, 0.04) 100%);
+      box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.16);
+    }
+
+    /* 7) 버튼 마이크로 인터랙션: 골드 시머 + 터치 리플 */
+    html.v3-js .btn-primary,
+    html.v3-js .btn-secondary,
+    html.v3-js .card-sms,
+    html.v3-js .mini-sms,
+    html.v3-js .work-chip,
+    html.v3-js .btn-outline,
+    html.v3-js .btn-copy,
+    html.v3-js .btn-copy-addr,
+    html.v3-js .bottom-sms,
+    html.v3-js .bottom-call,
+    html.v3-js .jump-link {
+      position: relative;
+      overflow: hidden;
+    }
+    html.v3-js .btn-primary::before,
+    html.v3-js .card-sms::before,
+    html.v3-js .bottom-call::before,
+    html.v3-js .bottom-sms::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: 0;
+      width: 42%;
+      pointer-events: none;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: translateX(-160%) skewX(-16deg);
+      animation: v3-sheen 7.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    html.v3-js .bottom-call::before { animation-delay: 1.4s; }
+    html.v3-js .card-sms::before { animation-delay: 2.6s; }
+    html.v3-js .bottom-sms::before { animation-delay: 3.8s; }
+    @keyframes v3-sheen {
+      0%, 78% { transform: translateX(-160%) skewX(-16deg); }
+      100% { transform: translateX(340%) skewX(-16deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.v3-js .btn-primary::before,
+      html.v3-js .card-sms::before,
+      html.v3-js .bottom-call::before,
+      html.v3-js .bottom-sms::before { animation: none; display: none; }
+    }
+    .v3-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.38);
+      transform: scale(0);
+      opacity: 0.55;
+      animation: v3-ripple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .v3-ripple.ink { background: rgba(20, 184, 166, 0.26); }
+    @keyframes v3-ripple {
+      from { transform: scale(0); opacity: 0.55; }
+      to { transform: scale(1); opacity: 0; }
+    }
+
+    /* 8) 상담·시공 진행 순서: 스크롤에 따라 채워지는 진행 바 + 단계 배지 활성 */
+    .v3-proc {
+      height: 5px;
+      margin: 0 2px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1px var(--border);
+      overflow: hidden;
+    }
+    .v3-proc > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 55%, #d6b26c 100%);
+      transition: transform 0.12s linear;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v3-proc > span { transition: none; }
+    }
+    html.v3-js .process-step { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+    html.v3-js .process-step.is-on {
+      border-color: rgba(20, 184, 166, 0.5);
+      box-shadow: 0 6px 18px rgba(20, 184, 166, 0.12);
+    }
+    html.v3-js .process-step.is-on .step-badge {
+      background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+      box-shadow: 0 2px 10px rgba(20, 184, 166, 0.35);
+    }
+
+    /* 9) 상담 전 체크리스트: 원터치 체크 + 준비 진행률 */
+    html.v3-js .prep-list li {
+      position: relative;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html.v3-js .prep-list li > div { flex: 1; min-width: 0; }
+    html.v3-js .prep-list li:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    html.v3-js .prep-list li.is-checked {
+      background: var(--accent-soft);
+      border-color: rgba(20, 184, 166, 0.42);
+    }
+    html.v3-js .prep-list li.is-checked .prep-num { background: var(--accent); color: #ffffff; }
+    .v3-check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid #c3beb0;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      color: transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    @media (prefers-color-scheme: dark) {
+      .v3-check { border-color: #5b6372; }
+    }
+    html.v3-js .prep-list li.is-checked .v3-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+    .v3-prep-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--accent-dark);
+    }
+    @media (prefers-color-scheme: dark) {
+      .v3-prep-meter { color: var(--accent-bright); }
+    }
+    .v3-prep-meter > span:first-child { white-space: nowrap; }
+    .v3-prep-meter b { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .v3-prep-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1px var(--border);
+      overflow: hidden;
+    }
+    .v3-prep-track > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f766e, #14b8a6 60%, #d6b26c);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v3-prep-track > span { transition: none; }
+    }
+
+    /* 10) 문자 문구 60자 게이지 */
+    .v3-gauge {
+      height: 5px;
+      margin: -2px 0 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      box-shadow: inset 0 0 0 1px var(--border);
+      overflow: hidden;
+    }
+    .v3-gauge > span {
+      display: block;
+      height: 100%;
+      width: 100%;
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0f766e, #14b8a6 60%, #5eead4);
+      transition: transform 0.18s ease;
+    }
+    .v3-gauge > span.is-near { background: linear-gradient(90deg, #14b8a6, #d6b26c); }
+    .v3-gauge > span.is-full { background: linear-gradient(90deg, #14b8a6, #d6b26c 70%, #f0d49a); }
+
+    /* 11) FAQ 부드러운 아코디언 (높이가 천천히 열리고 닫힘) */
+    html.v3-js .faq-a {
+      display: grid;
+      grid-template-rows: 0fr;
+      padding-top: 0;
+      padding-bottom: 0;
+      border-top-width: 0;
+      visibility: hidden;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding-top 0.32s ease, padding-bottom 0.32s ease, visibility 0s linear 0.32s;
+    }
+    html.v3-js .faq-a > .v3-faq-inner { overflow: hidden; min-height: 0; }
+    html.v3-js .faq-item.open .faq-a {
+      grid-template-rows: 1fr;
+      padding-top: 12px;
+      padding-bottom: 16px;
+      border-top: 1px solid var(--border);
+      visibility: visible;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), padding-top 0.32s ease, padding-bottom 0.32s ease, visibility 0s;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.v3-js .faq-a,
+      html.v3-js .faq-item.open .faq-a { transition: none; }
+    }
+    html.v3-js .faq-item.open .faq-q { color: var(--accent); }
+
+    /* 12) 맨 위로 버튼 (글자는 다른 버튼처럼 14px 이상) */
+    .v3-top {
+      position: fixed;
+      right: 14px;
+      bottom: calc(84px + env(safe-area-inset-bottom));
+      width: 52px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 55;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .v3-top.show { opacity: 1; visibility: visible; transform: none; }
+    .v3-top.v3-mute { opacity: 0; visibility: hidden; }
+    .v3-top:active { transform: scale(0.94); }
+    .v3-top svg { width: 16px; height: 16px; display: block; }
+    /* 연말 장식이 켜져 있는 동안은 오른쪽 아래 '캐롤 끔' 버튼 위로 피함 */
+    html:not(.holiday-over) .v3-top { bottom: calc(136px + env(safe-area-inset-bottom)); }
+    @media (min-width: 640px) {
+      .v3-top { right: 22px; }
+    }
+    /* 넓은 화면에서는 본문 기둥 오른쪽 바깥 여백에 둠(본문 글자를 가리지 않게) */
+    @media (min-width: 1024px) {
+      .v3-top { right: max(22px, calc(50% - 430px - 68px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v3-top { transition: none; }
+    }
+
+    /* 13) 연말 장식이 끝난 뒤(1/1~): 섹션 사이 은은한 헤어라인 + 골드 다이아
+       - 섹션 위 여백 34px + 앞 섹션 아래 여백 4px = 38px 틈의 한가운데(top:15px)에 둠 */
+    html.holiday-over .section { position: relative; }
+    html.holiday-over .section:not(#video)::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 15px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--border) 12%, var(--accent) 50%, var(--border) 88%, transparent 100%);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+    html.holiday-over .section:not(#video)::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 11.5px;
+      width: 7px;
+      height: 7px;
+      margin-left: -3.5px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      background: var(--v3-gold);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+  </style>
+
   <script>
     // [HOLIDAY 2026] 이 시각(한국 시간)부터 연말 인사말·눈·캐럴이 저절로 꺼집니다.
     var HOLIDAY_END = '2027-01-01T00:00:00+09:00';
@@ -5372,6 +5926,394 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onScroll);
       update();
+    })();
+  </script>
+
+  <!-- [QUALITY v3] 읽기 진행 바 · 점프바 유리 · 스크롤 리빌 · 스탯 카운트업 · 사실 티커 · 진행 순서 바 ·
+       상담 전 체크리스트 · 60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 버튼
+       (되돌리려면 이 스크립트와 위 qualityV3Style 만 지우면 됩니다. 기존 스크립트는 고치지 않았습니다.) -->
+  <script>
+    (function () {
+      var doc = document.documentElement;
+      if (!doc || !document.body) return;
+      var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var hasIO = 'IntersectionObserver' in window;
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+      doc.classList.add('v3-js');
+
+      /* ---------- 1) 맨 위 읽기 진행 바 ---------- */
+      var prog = document.createElement('div');
+      prog.className = 'v3-progress';
+      prog.setAttribute('aria-hidden', 'true');
+      prog.innerHTML = '<span></span>';
+      document.body.appendChild(prog);
+      var progFill = prog.firstChild;
+      var docH = 1;
+      function measure() {
+        docH = Math.max(1, doc.scrollHeight - window.innerHeight);
+      }
+      function updateProgress() {
+        var y = window.pageYOffset || doc.scrollTop || 0;
+        var p = Math.max(0, Math.min(1, y / docH));
+        progFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      }
+
+      /* ---------- 2) 점프바 유리(붙었을 때) ---------- */
+      var jbar = $('.jump-bar');
+      function updateJumpBar() {
+        if (!jbar) return;
+        var top = jbar.getBoundingClientRect().top;
+        jbar.classList.toggle('is-stuck', top <= 0.5);
+      }
+
+      /* ---------- 3) 스크롤 진입 리빌 ---------- */
+      var sweepReveals = null;
+      (function () {
+        if (calm || !hasIO) return;
+        var targets = [];
+        $$('.section-head').forEach(function (h) { targets.push(h); });
+        ['.problem-grid', '.trust-grid', '.equip-grid', '.process-grid', '.work-grid', '.faq-list'].forEach(function (sel) {
+          $$(sel).forEach(function (g) {
+            Array.prototype.forEach.call(g.children, function (c, i) {
+              if (c.nodeType !== 1) return;
+              c.setAttribute('data-v3-delay', String(Math.min(i, 6) * 70));
+              targets.push(c);
+            });
+          });
+        });
+        ['.video-card', '.builder-card', '.prep-card', '.service-panel', '.loc-card', '.area-guide'].forEach(function (sel) {
+          $$(sel).forEach(function (el) { targets.push(el); });
+        });
+        targets = targets.filter(function (el, i) { return targets.indexOf(el) === i; });
+        if (!targets.length) return;
+        var pending = targets.slice();
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting || e.boundingClientRect.top < 0) reveal(e.target);
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+        function reveal(el) {
+          if (el.v3Shown) return;
+          el.v3Shown = true;
+          io.unobserve(el);
+          var d = Number(el.getAttribute('data-v3-delay') || 0);
+          el.style.setProperty('--v3-delay', d + 'ms');
+          el.classList.add('v3-in');
+          setTimeout(function () {
+            el.classList.remove('v3-reveal', 'v3-in');
+            el.style.removeProperty('--v3-delay');
+          }, 760 + d);
+        }
+        // 큰 너디로 건너다뛴 요소(앵커 이동·끝으로 가기 등)도 놓치지 않게
+        sweepReveals = function () {
+          if (!pending.length) return;
+          var vh = window.innerHeight || 800;
+          var rest = [];
+          pending.forEach(function (el) {
+            if (el.v3Shown) return;
+            var r = el.getBoundingClientRect();
+            if (r.top < vh * 0.92 || r.bottom < 0) reveal(el);
+            else rest.push(el);
+          });
+          pending = rest;
+        };
+        targets.forEach(function (el) {
+          el.classList.add('v3-reveal');
+          io.observe(el);
+        });
+        sweepReveals();
+      })();
+
+      /* ---------- 4) 히어로 스탯 카운트업 ---------- */
+      (function () {
+        if (calm) return;
+        var stats = $('.hero-stats');
+        if (!stats || !window.requestAnimationFrame) return;
+        var jobs = [];
+        $$('.stat-num', stats).forEach(function (el) {
+          var txt = (el.textContent || '').trim();
+          var m = txt.match(/^(\d+)(.*)$/);
+          if (!m) return;
+          el.setAttribute('aria-label', txt);
+          jobs.push({ el: el, target: parseInt(m[1], 10), rest: m[2], done: false });
+        });
+        if (!jobs.length) return;
+        var started = false;
+        function run() {
+          var start = null, dur = 1100;
+          function tick(ts) {
+            if (start === null) start = ts;
+            var t = Math.min(1, (ts - start) / dur);
+            var e = 1 - Math.pow(1 - t, 3);
+            jobs.forEach(function (j) {
+              if (j.done) return;
+              j.el.textContent = Math.round(j.target * e) + j.rest;
+              if (t >= 1) { j.el.textContent = j.target + j.rest; j.done = true; }
+            });
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+        function startOnce() {
+          if (started) return;
+          started = true;
+          jobs.forEach(function (j) { j.el.textContent = '0' + j.rest; });
+          setTimeout(run, 160);
+        }
+        if (hasIO) {
+          var r = stats.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            startOnce();
+          } else {
+            var io = new IntersectionObserver(function (list) {
+              list.forEach(function (e) { if (e.isIntersecting) { startOnce(); io.disconnect(); } });
+            }, { threshold: 0.25 });
+            io.observe(stats);
+          }
+        } else {
+          startOnce();
+        }
+        // 6초 안에 못 띄우면 원래 숫자 그대로 둠(안전장치)
+        setTimeout(function () { started = true; }, 6000);
+      })();
+
+      /* ---------- 5) 확인된 사실 티커 (히어로 바로 아래) ---------- */
+      (function () {
+        var bridge = $('.hero-bridge');
+        if (!bridge || !bridge.parentNode) return;
+        var FACTS = [
+          '35년 이상 현장 경력',
+          '미니굴착기 035·020 직접 보유',
+          '덤프트럭 6.5T·1T 직영',
+          '어태치먼트 20여 종',
+          '배관내시경 정밀 진단',
+          '대형 고압세척',
+          '산청·진주·함양 출장',
+          '누수 탐지',
+          '보일러·수도 배관',
+          '전기·타일'
+        ];
+        var box = document.createElement('div');
+        box.className = 'v3-ticker';
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', '미니02굴삭기 주요 정보');
+        var track = document.createElement('div');
+        track.className = 'v3-ticker-track';
+        function makeGroup(hidden) {
+          var ul = document.createElement('ul');
+          ul.className = 'v3-ticker-group';
+          if (hidden) ul.setAttribute('aria-hidden', 'true');
+          FACTS.forEach(function (t) {
+            var li = document.createElement('li');
+            li.textContent = t;
+            ul.appendChild(li);
+          });
+          return ul;
+        }
+        track.appendChild(makeGroup(false));
+        track.appendChild(makeGroup(true));
+        box.appendChild(track);
+        bridge.parentNode.insertBefore(box, bridge.nextSibling);
+      })();
+
+      /* ---------- 6) 터치 리플 + 미세 햅틱 ---------- */
+      (function () {
+        var SEL = '.btn-primary, .btn-secondary, .card-sms, .mini-sms, .work-chip, .btn-outline, .btn-copy, .btn-copy-addr, .bottom-sms, .bottom-call, .jump-link, .v3-top';
+        var INK = '.work-chip, .btn-outline, .btn-copy, .btn-copy-addr, .jump-link';
+        document.addEventListener('pointerdown', function (e) {
+          var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+          if (!t) return;
+          if (e.pointerType === 'touch' && navigator.vibrate) {
+            try { navigator.vibrate(6); } catch (err) {}
+          }
+          if (calm) return;
+          var r = t.getBoundingClientRect();
+          var d = Math.max(r.width, r.height) * 2;
+          var x = (typeof e.clientX === 'number' && e.clientX ? e.clientX : r.left + r.width / 2) - r.left;
+          var y = (typeof e.clientY === 'number' && e.clientY ? e.clientY : r.top + r.height / 2) - r.top;
+          var s = document.createElement('span');
+          var ink = false;
+          try { ink = t.matches(INK); } catch (err2) {}
+          s.className = 'v3-ripple' + (ink ? ' ink' : '');
+          s.style.width = s.style.height = d + 'px';
+          s.style.left = (x - d / 2) + 'px';
+          s.style.top = (y - d / 2) + 'px';
+          t.appendChild(s);
+          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 620);
+        }, { passive: true });
+      })();
+
+      /* ---------- 7) 진행 순서: 스크롤 진행 바 + 단계 활성 ---------- */
+      (function () {
+        var sec = document.getElementById('process');
+        if (!sec) return;
+        var grid = sec.querySelector('.process-grid');
+        if (!grid) return;
+        var bar = document.createElement('div');
+        bar.className = 'v3-proc';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<span></span>';
+        grid.parentNode.insertBefore(bar, grid);
+        var steps = $$('.process-step', grid);
+        var fill = bar.firstChild;
+        var lastN = -1;
+        function upd() {
+          var r = grid.getBoundingClientRect();
+          var vh = window.innerHeight || 800;
+          var start = vh * 0.82, end = vh * 0.38;
+          var p = (start - r.top) / (r.height + (start - end));
+          p = Math.max(0, Math.min(1, p));
+          fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+          var on = Math.round(p * steps.length);
+          if (p > 0.02 && on < 1) on = 1;
+          if (on !== lastN) {
+            lastN = on;
+            steps.forEach(function (s, i) { s.classList.toggle('is-on', i < on); });
+          }
+        }
+        upd();
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(function () { ticking = false; upd(); });
+          }
+        }, { passive: true });
+        window.addEventListener('resize', upd);
+      })();
+
+      /* ---------- 8) 상담 전 체크리스트 (원터치) ---------- */
+      (function () {
+        var card = $('.prep-card');
+        var list = card && card.querySelector('.prep-list');
+        if (!card || !list) return;
+        var items = $$('li', list);
+        if (!items.length) return;
+        var meter = document.createElement('div');
+        meter.className = 'v3-prep-meter';
+        meter.innerHTML = '<span>준비한 항목 <b class="v3-prep-count" aria-live="polite">0</b> / ' + items.length + '</span><span class="v3-prep-track" aria-hidden="true"><span></span></span>';
+        var desc = card.querySelector('.prep-desc');
+        if (desc && desc.parentNode) desc.parentNode.insertBefore(meter, desc.nextSibling);
+        var countEl = meter.querySelector('.v3-prep-count');
+        var fillEl = meter.querySelector('.v3-prep-track > span');
+        items.forEach(function (li) {
+          var label = (li.textContent || '').replace(/\s+/g, ' ').trim();
+          var box = document.createElement('span');
+          box.className = 'v3-check';
+          box.setAttribute('aria-hidden', 'true');
+          box.textContent = '✓';
+          li.appendChild(box);
+          li.setAttribute('role', 'checkbox');
+          li.setAttribute('aria-checked', 'false');
+          li.setAttribute('tabindex', '0');
+          li.setAttribute('aria-label', label);
+          function toggle() {
+            var on = !li.classList.contains('is-checked');
+            li.classList.toggle('is-checked', on);
+            li.setAttribute('aria-checked', on ? 'true' : 'false');
+            var n = list.querySelectorAll('li.is-checked').length;
+            countEl.textContent = String(n);
+            fillEl.style.width = Math.round(n / items.length * 100) + '%';
+          }
+          li.addEventListener('click', toggle);
+          li.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+              e.preventDefault();
+              toggle();
+            }
+          });
+        });
+      })();
+
+      /* ---------- 9) 문자 문구 60자 게이지 ---------- */
+      (function () {
+        var label = $('.builder-preview-label');
+        var preview = document.getElementById('inquiryPreview');
+        if (!label || !preview) return;
+        var g = document.createElement('div');
+        g.className = 'v3-gauge';
+        g.setAttribute('aria-hidden', 'true');
+        g.innerHTML = '<span></span>';
+        label.parentNode.insertBefore(g, label.nextSibling);
+        var fill = g.firstChild;
+        function upd() {
+          var len = (preview.value || '').length;
+          var p = Math.max(0, Math.min(1, len / 60));
+          fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+          fill.classList.toggle('is-near', len >= 50 && len < 60);
+          fill.classList.toggle('is-full', len >= 60);
+        }
+        upd();
+        var memo = document.getElementById('memoInput');
+        if (memo) memo.addEventListener('input', function () { requestAnimationFrame(upd); });
+        $$('.work-chip').forEach(function (c) {
+          c.addEventListener('click', function () { requestAnimationFrame(upd); });
+        });
+      })();
+
+      /* ---------- 10) FAQ 부드러운 아코디언 (내용 감싸기) ---------- */
+      (function () {
+        $$('.faq-a').forEach(function (a) {
+          var wrap = document.createElement('div');
+          wrap.className = 'v3-faq-inner';
+          while (a.firstChild) wrap.appendChild(a.firstChild);
+          a.appendChild(wrap);
+        });
+      })();
+
+      /* ---------- 11) 맨 위로 버튼 ---------- */
+      (function () {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v3-top';
+        btn.setAttribute('aria-label', '페이지 맨 위로 이동');
+        btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>위로</span>';
+        document.body.appendChild(btn);
+        // 복사 알림(토스트)이 뜨는 동안에는 잠시 숨겨 서로 겹치지 않게
+        var muteTimer = null;
+        if (typeof window.showToast === 'function') {
+          var origToast = window.showToast;
+          window.showToast = function (msg, ms) {
+            btn.classList.add('v3-mute');
+            clearTimeout(muteTimer);
+            muteTimer = setTimeout(function () { btn.classList.remove('v3-mute'); }, (ms || 2400) + 80);
+            return origToast.apply(this, arguments);
+          };
+        }
+        var footVisible = false;
+        var foot = document.querySelector('.foot');
+        if (foot && hasIO) {
+          new IntersectionObserver(function (l) { footVisible = l[0].isIntersecting; toggle(); }, { threshold: 0.02 }).observe(foot);
+        }
+        function toggle() {
+          var y = window.pageYOffset || doc.scrollTop || 0;
+          btn.classList.toggle('show', y > 900 && !footVisible);
+        }
+        btn.addEventListener('click', function () {
+          try { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        });
+        window.addEventListener('scroll', toggle, { passive: true });
+        toggle();
+      })();
+
+      /* ---------- 스크롤/크기 변화 연결 ---------- */
+      function onScroll() {
+        updateProgress();
+        updateJumpBar();
+        if (sweepReveals) sweepReveals();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', function () { measure(); onScroll(); });
+      window.addEventListener('load', function () { measure(); onScroll(); });
+      measure();
+      onScroll();
+      if (window.ResizeObserver) {
+        try {
+          new ResizeObserver(function () { measure(); updateProgress(); }).observe(document.body);
+        } catch (e) {}
+      }
     })();
   </script>
 </body>
