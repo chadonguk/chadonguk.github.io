@@ -2941,8 +2941,10 @@
        - 기존 틀·색감(--변수)·글자 크기·장비 캐릭터·연말/새해 장식은 그대로.
        - 추가분: 읽기 진행 바 · 점프바 유리 · 스크롤 리빌 · 스탯 카운트업 ·
          사실 티커 · 카드 질감/호버 · CTA 시머/터치 리플 · 진행 순서 바 ·
-         상담 전 체크리스트 · 60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 ·
+         60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 ·
          (연말 장식이 끝난 뒤) 섹션 헤어라인 구분선.
+       - [2027-01-02] 상담 전 체크리스트의 셀프 체크·준비 게이지는 문자 작성 칸과
+         연동되지 않아 혼동을 주므로 제거함(정적 안내 카드로 유지).
        - 되돌리려면 이 <style> 블록과 맨 아래 [QUALITY v3] 스크립트만 지우면 됩니다.
        - 동작하는 효과는 html.v3-js 가 있을 때만 켜집니다(스크립트가 안 되면 원래 화면 그대로).
        ============================================================ */
@@ -3290,80 +3292,8 @@
       box-shadow: 0 2px 10px rgba(20, 184, 166, 0.35);
     }
 
-    /* 9) 상담 전 체크리스트: 원터치 체크 + 준비 진행률 */
-    html.v3-js .prep-list li {
-      position: relative;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html.v3-js .prep-list li > div { flex: 1; min-width: 0; }
-    html.v3-js .prep-list li:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    html.v3-js .prep-list li.is-checked {
-      background: var(--accent-soft);
-      border-color: rgba(20, 184, 166, 0.42);
-    }
-    html.v3-js .prep-list li.is-checked .prep-num { background: var(--accent); color: #ffffff; }
-    .v3-check {
-      flex-shrink: 0;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      border: 2px solid #c3beb0;
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1;
-      color: transparent;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-    @media (prefers-color-scheme: dark) {
-      .v3-check { border-color: #5b6372; }
-    }
-    html.v3-js .prep-list li.is-checked .v3-check {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      transform: scale(1.05);
-    }
-    .v3-prep-meter {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 12px;
-      font-size: 14px;
-      font-weight: 800;
-      line-height: 1.3;
-      color: var(--accent-dark);
-    }
-    @media (prefers-color-scheme: dark) {
-      .v3-prep-meter { color: var(--accent-bright); }
-    }
-    .v3-prep-meter > span:first-child { white-space: nowrap; }
-    .v3-prep-meter b { font-weight: 800; font-variant-numeric: tabular-nums; }
-    .v3-prep-track {
-      flex: 1;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      box-shadow: inset 0 0 0 1px var(--border);
-      overflow: hidden;
-    }
-    .v3-prep-track > span {
-      display: block;
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0f766e, #14b8a6 60%, #d6b26c);
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .v3-prep-track > span { transition: none; }
-    }
+    /* 9) 상담 전 체크리스트는 셀프 체크·진행률 없이 정적 안내 카드로만 둡니다.
+          (2027-01-02: 문자 작성 칸과 연동되지 않는 체크·게이지 제거) */
 
     /* 10) 문자 문구 60자 게이지 */
     .v3-gauge {
@@ -3399,6 +3329,7 @@
     }
     html.v3-js .faq-a > .v3-faq-inner { overflow: hidden; min-height: 0; }
     html.v3-js .faq-item.open .faq-a {
+      display: grid; /* 열리는 순간에도 grid를 유지해야 0fr→1fr 높이 애니메이션이 끊기지 않음 */
       grid-template-rows: 1fr;
       padding-top: 12px;
       padding-bottom: 16px;
@@ -3412,15 +3343,21 @@
     }
     html.v3-js .faq-item.open .faq-q { color: var(--accent); }
 
-    /* 12) 맨 위로 버튼 (글자는 다른 버튼처럼 14px 이상) */
+    /* 12) 맨 위로 버튼 (글자는 다른 버튼처럼 14px 이상)
+       - [2027-01-02] 본문 카드·글자를 가리지 않도록:
+         · 좁은 화면(<1024px): 화면 오른쪽 가장자리에 붙는 탭(44×50, 왼쪽 모서리만 둥글게)
+         · 넓은 화면(≥1024px): 본문 기둥 바깥 오른쪽 여백에 떠 있는 버튼(46×48)
+         · 반투명 유리 바탕 + 살짝 낮춘 투명도(0.92), 누르면 1
+         · 스크롤을 내리는 동안은 숨기고, 위로 올릴 때만 나타남(맨 위 900px·푸터에서는 숨김). */
     .v3-top {
       position: fixed;
-      right: 14px;
-      bottom: calc(84px + env(safe-area-inset-bottom));
-      width: 52px;
-      height: 56px;
-      border-radius: 16px;
+      right: 0;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      width: 44px;
+      height: 50px;
+      border-radius: 14px 0 0 14px;
       border: 1px solid var(--border);
+      border-right: 0;
       background: var(--surface);
       color: var(--accent);
       font-family: inherit;
@@ -3431,8 +3368,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      gap: 1px;
+      box-shadow: -2px 4px 14px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       cursor: pointer;
       z-index: 55;
@@ -3442,18 +3379,39 @@
       transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
       -webkit-tap-highlight-color: transparent;
     }
-    .v3-top.show { opacity: 1; visibility: visible; transform: none; }
+    @media (prefers-color-scheme: light) {
+      .v3-top { box-shadow: -2px 4px 14px rgba(15, 23, 42, 0.14); }
+    }
+    @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .v3-top {
+        background: rgba(255, 255, 255, 0.84);
+        -webkit-backdrop-filter: blur(10px) saturate(1.2);
+        backdrop-filter: blur(10px) saturate(1.2);
+      }
+      @media (prefers-color-scheme: dark) {
+        .v3-top { background: rgba(22, 24, 29, 0.80); }
+      }
+    }
+    .v3-top.show { opacity: 0.92; visibility: visible; transform: none; }
+    .v3-top.show:hover, .v3-top.show:active, .v3-top.show:focus-visible { opacity: 1; }
     .v3-top.v3-mute { opacity: 0; visibility: hidden; }
     .v3-top:active { transform: scale(0.94); }
     .v3-top svg { width: 16px; height: 16px; display: block; }
     /* 연말 장식이 켜져 있는 동안은 오른쪽 아래 '캐롤 끔' 버튼 위로 피함 */
-    html:not(.holiday-over) .v3-top { bottom: calc(136px + env(safe-area-inset-bottom)); }
-    @media (min-width: 640px) {
-      .v3-top { right: 22px; }
-    }
+    html:not(.holiday-over) .v3-top { bottom: calc(132px + env(safe-area-inset-bottom)); }
     /* 넓은 화면에서는 본문 기둥 오른쪽 바깥 여백에 둠(본문 글자를 가리지 않게) */
     @media (min-width: 1024px) {
-      .v3-top { right: max(22px, calc(50% - 430px - 68px)); }
+      .v3-top {
+        right: max(16px, calc(50% - 430px - 56px));
+        width: 46px;
+        height: 48px;
+        border-radius: 14px;
+        border-right: 1px solid var(--border);
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      }
+    }
+    @media (min-width: 1024px) and (prefers-color-scheme: light) {
+      .v3-top { box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14); }
     }
     @media (prefers-reduced-motion: reduce) {
       .v3-top { transition: none; }
@@ -5930,8 +5888,9 @@
   </script>
 
   <!-- [QUALITY v3] 읽기 진행 바 · 점프바 유리 · 스크롤 리빌 · 스탯 카운트업 · 사실 티커 · 진행 순서 바 ·
-       상담 전 체크리스트 · 60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 버튼
-       (되돌리려면 이 스크립트와 위 qualityV3Style 만 지우면 됩니다. 기존 스크립트는 고치지 않았습니다.) -->
+       60자 게이지 · FAQ 부드러운 아코디언 · 맨 위로 버튼
+       (되돌리려면 이 스크립트와 위 qualityV3Style 만 지우면 됩니다. 기존 스크립트는 고치지 않았습니다.)
+       [2027-01-02] 상담 전 체크리스트의 셀프 체크·준비 게이지 스크립트는 제거(정적 안내 카드로 유지). -->
   <script>
     (function () {
       var doc = document.documentElement;
@@ -6184,48 +6143,7 @@
         window.addEventListener('resize', upd);
       })();
 
-      /* ---------- 8) 상담 전 체크리스트 (원터치) ---------- */
-      (function () {
-        var card = $('.prep-card');
-        var list = card && card.querySelector('.prep-list');
-        if (!card || !list) return;
-        var items = $$('li', list);
-        if (!items.length) return;
-        var meter = document.createElement('div');
-        meter.className = 'v3-prep-meter';
-        meter.innerHTML = '<span>준비한 항목 <b class="v3-prep-count" aria-live="polite">0</b> / ' + items.length + '</span><span class="v3-prep-track" aria-hidden="true"><span></span></span>';
-        var desc = card.querySelector('.prep-desc');
-        if (desc && desc.parentNode) desc.parentNode.insertBefore(meter, desc.nextSibling);
-        var countEl = meter.querySelector('.v3-prep-count');
-        var fillEl = meter.querySelector('.v3-prep-track > span');
-        items.forEach(function (li) {
-          var label = (li.textContent || '').replace(/\s+/g, ' ').trim();
-          var box = document.createElement('span');
-          box.className = 'v3-check';
-          box.setAttribute('aria-hidden', 'true');
-          box.textContent = '✓';
-          li.appendChild(box);
-          li.setAttribute('role', 'checkbox');
-          li.setAttribute('aria-checked', 'false');
-          li.setAttribute('tabindex', '0');
-          li.setAttribute('aria-label', label);
-          function toggle() {
-            var on = !li.classList.contains('is-checked');
-            li.classList.toggle('is-checked', on);
-            li.setAttribute('aria-checked', on ? 'true' : 'false');
-            var n = list.querySelectorAll('li.is-checked').length;
-            countEl.textContent = String(n);
-            fillEl.style.width = Math.round(n / items.length * 100) + '%';
-          }
-          li.addEventListener('click', toggle);
-          li.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-              e.preventDefault();
-              toggle();
-            }
-          });
-        });
-      })();
+      /* ---------- 8) 상담 전 체크리스트: 셀프 체크·진행률 없이 정적 안내 카드로만 둠 (2027-01-02 제거) ---------- */
 
       /* ---------- 9) 문자 문구 60자 게이지 ---------- */
       (function () {
@@ -6282,20 +6200,31 @@
             return origToast.apply(this, arguments);
           };
         }
-        var footVisible = false;
+        var lastY = window.pageYOffset || doc.scrollTop || 0;
+        var ticking = false;
         var foot = document.querySelector('.foot');
-        if (foot && hasIO) {
-          new IntersectionObserver(function (l) { footVisible = l[0].isIntersecting; toggle(); }, { threshold: 0.02 }).observe(foot);
+        // [2027-01-02] 본문을 가리지 않게: 내려 읽는 동안은 숨기고, 위로 올릴 때만 보여 줌.
+        // (맨 위 900px 안과 푸터가 보일 때는 숨김)
+        function inFooter() {
+          if (!foot) return false;
+          return foot.getBoundingClientRect().top < (window.innerHeight || 800) - 4;
         }
         function toggle() {
+          ticking = false;
           var y = window.pageYOffset || doc.scrollTop || 0;
-          btn.classList.toggle('show', y > 900 && !footVisible);
+          var dy = y - lastY;
+          if (Math.abs(dy) < 1) return;
+          lastY = y;
+          if (dy < 0 && y > 900 && !inFooter()) btn.classList.add('show');
+          else btn.classList.remove('show');
         }
         btn.addEventListener('click', function () {
+          btn.classList.remove('show');
           try { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
         });
-        window.addEventListener('scroll', toggle, { passive: true });
-        toggle();
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(toggle); }
+        }, { passive: true });
       })();
 
       /* ---------- 스크롤/크기 변화 연결 ---------- */
